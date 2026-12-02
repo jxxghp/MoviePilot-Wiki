@@ -2,7 +2,7 @@
 title: 插件开发
 description: 开发插件为MoviePilot添加功能
 published: 1
-date: 2026-11-27T06:18:00.000Z
+date: 2026-12-02T00:00:00.000Z
 tags:
 editor: markdown
 dateCreated: 2024-05-30T09:48:59.557Z
@@ -23,6 +23,8 @@ MoviePilot 当前插件开发目标是 V3。完整开发合同统一维护在
   [V2 插件迁移到 V3](https://github.com/jxxghp/MoviePilot-Plugins/blob/main/docs/V3_Plugin_Adaptation.md)
 - 插件后端 API、Python HTTP 调用或 Vue 远程组件：
   [插件 API 专题](https://github.com/jxxghp/MoviePilot-Plugins/blob/main/docs/V3_API_Response_Adaptation.md)
+- 存储多实例、旧类型首项兼容、实例能力声明、文件事件与选择器：
+  [存储多实例开发](https://github.com/jxxghp/MoviePilot-Plugins/blob/main/docs/storage-instances.md)、[公开仓库兼容扫描](https://github.com/jxxghp/MoviePilot-Plugins/blob/main/docs/storage-instance-audit-20261202.md)
 - 官方插件仓目录、索引、版本、CI 和 Release：
   [仓库与发布指南](https://github.com/jxxghp/MoviePilot-Plugins/blob/main/docs/Repository_Guide.md)
 - 消息、定时服务、缓存、工作流、Agent、存储等具体能力：
