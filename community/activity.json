@@ -1,8 +1,8 @@
 {
-"event_id":37802465472,
+"event_id":37972004676,
 "repository":"jxxghp/MoviePilot",
 "schema":1,
-"synced_at":"2026-12-01T08:34:30Z",
+"synced_at":"2026-12-02T15:09:32Z",
 "items":{
 "60":{"id":51367628,"kind":"issue","login":"paysenyu","security":false},
 "62":{"id":129346715,"kind":"issue","login":"gravitation-ch","security":false},
@@ -3756,6 +3756,11 @@
 "7689":{"id":86452332,"kind":"issue","login":"chenlu964","security":false},
 "7690":{"id":355207723,"kind":"issue","login":"xxianliu-ui","security":false},
 "7691":{"id":142661747,"kind":"issue","login":"iamchq","security":false},
-"7695":{"id":162241377,"kind":"issue","login":"Lyzd1","security":false}
+"7695":{"id":162241377,"kind":"issue","login":"Lyzd1","security":false},
+"7699":{"commit":"https://github.com/jxxghp/MoviePilot/commit/b3dc12cfa7b71676983c3a2dcc12449dd64bba6f","id":176053947,"kind":"issue","login":"x421637707","security":false},
+"7700":{"commit":"https://github.com/jxxghp/MoviePilot/commit/55899e3d1eff3bffa5b2b73cfa738c52362bf5d9","id":162241377,"kind":"issue","login":"Lyzd1","security":false},
+"7702":{"id":1774331,"kind":"issue","login":"imsoso","security":false},
+"7705":{"commit":"https://github.com/jxxghp/MoviePilot/commit/d62e0c25ae10c1fba6b38fa0b7f6e3fbf0861e44","id":162241377,"kind":"issue","login":"Lyzd1","security":false},
+"7711":{"commit":"https://github.com/jxxghp/MoviePilot/commit/d60f586417c9396230f634222e506e8f1b65a356","id":46236786,"kind":"issue","login":"flipped0119","security":false}
 }
 }
