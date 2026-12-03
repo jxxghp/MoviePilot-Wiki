@@ -1,8 +1,8 @@
 {
-"event_id":37972004676,
+"event_id":38122022072,
 "repository":"jxxghp/MoviePilot",
 "schema":1,
-"synced_at":"2026-12-02T15:09:32Z",
+"synced_at":"2026-12-03T19:32:46Z",
 "items":{
 "60":{"id":51367628,"kind":"issue","login":"paysenyu","security":false},
 "62":{"id":129346715,"kind":"issue","login":"gravitation-ch","security":false},
@@ -3761,6 +3761,8 @@
 "7700":{"commit":"https://github.com/jxxghp/MoviePilot/commit/55899e3d1eff3bffa5b2b73cfa738c52362bf5d9","id":162241377,"kind":"issue","login":"Lyzd1","security":false},
 "7702":{"id":1774331,"kind":"issue","login":"imsoso","security":false},
 "7705":{"commit":"https://github.com/jxxghp/MoviePilot/commit/d62e0c25ae10c1fba6b38fa0b7f6e3fbf0861e44","id":162241377,"kind":"issue","login":"Lyzd1","security":false},
-"7711":{"commit":"https://github.com/jxxghp/MoviePilot/commit/d60f586417c9396230f634222e506e8f1b65a356","id":46236786,"kind":"issue","login":"flipped0119","security":false}
+"7710":{"commit":"https://github.com/jxxghp/MoviePilot/commit/1fc4bfe573b737c0abbb3916265c260d440bada8","id":162241377,"kind":"issue","login":"Lyzd1","security":false},
+"7711":{"commit":"https://github.com/jxxghp/MoviePilot/commit/d60f586417c9396230f634222e506e8f1b65a356","id":46236786,"kind":"issue","login":"flipped0119","security":false},
+"7718":{"id":113089025,"kind":"issue","login":"qsxazcv","security":false}
 }
 }
