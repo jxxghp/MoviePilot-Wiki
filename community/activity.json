@@ -1,8 +1,8 @@
 {
-"event_id":38268308344,
+"event_id":38348463222,
 "repository":"jxxghp/MoviePilot",
 "schema":1,
-"synced_at":"2026-12-05T01:00:31Z",
+"synced_at":"2026-12-06T00:09:57Z",
 "items":{
 "60":{"id":51367628,"kind":"issue","login":"paysenyu","security":false},
 "62":{"id":129346715,"kind":"issue","login":"gravitation-ch","security":false},
@@ -3773,6 +3773,11 @@
 "7734":{"id":176053947,"kind":"issue","login":"x421637707","security":false},
 "7735":{"commit":"https://github.com/jxxghp/MoviePilot/commit/b32519dd6e978dbe8540bf1642ab3f7e8d836638","id":176053947,"kind":"issue","login":"x421637707","security":false},
 "7742":{"id":142661747,"kind":"issue","login":"iamchq","security":false},
-"7744":{"id":10877871,"kind":"issue","login":"NevermoreN","security":false}
+"7744":{"id":10877871,"kind":"issue","login":"NevermoreN","security":false},
+"7750":{"id":46236786,"kind":"issue","login":"flipped0119","security":false},
+"7754":{"id":46236786,"kind":"issue","login":"flipped0119","security":false},
+"7757":{"id":46236786,"kind":"issue","login":"flipped0119","security":false},
+"7759":{"id":46236786,"kind":"issue","login":"flipped0119","security":false},
+"7761":{"id":46236786,"kind":"issue","login":"flipped0119","security":false}
 }
 }
