@@ -2,7 +2,7 @@
 title: 配置项索引
 description: 从 V3 源码生成的部署配置类型、默认值与说明
 published: 1
-date: 2026-11-24T14:14:35+08:00
+date: 2026-12-07T18:16:54+08:00
 tags: 配置, 参考, V3
 editor: markdown
 dateCreated: 2026-11-19T00:00:00.000Z
@@ -10,7 +10,7 @@ dateCreated: 2026-11-19T00:00:00.000Z
 
 # 阅读方法
 
-本页共 **280** 个配置项，按 **36** 组列出。配置方法先看[配置参考](/configuration)。
+本页共 **287** 个配置项，按 **36** 组列出。配置方法先看[配置参考](/configuration)。
 下载器、媒体服务器、目录、通知渠道等结构化设置不属于这份标量配置清单，应在对应界面维护。
 
 窄屏可横向滚动表格查看默认值和说明，也可使用浏览器查找定位配置名。
@@ -18,7 +18,7 @@ dateCreated: 2026-11-19T00:00:00.000Z
 > 默认值是源码声明，不代表当前实例生效值；环境变量、app.env、secret、兼容转换与运行环境会影响最终结果。空值和内置密钥不会在本页展开。
 {.is-info}
 
-源码：[MoviePilot `3a519c39bbd7`](https://github.com/jxxghp/MoviePilot/tree/3a519c39bbd7a58480cf23ef08bd5c396c5e95fd)。
+源码：[MoviePilot `3002ced716a3`](https://github.com/jxxghp/MoviePilot/tree/3002ced716a381db556dce744a91cb65fd01e7d8)。
 本页由 `scripts/docs/generate_configuration.py` 静态生成，不导入后端、不读取 app.env，也不访问真实数据库。
 
 ## 分组导航
@@ -99,6 +99,10 @@ dateCreated: 2026-11-19T00:00:00.000Z
 | --- | --- | --- | --- |
 | `API_DOCS_ENABLE` | `bool` | `false` | 是否开放 API 文档；开放 /docs、/redoc 与 /api/v1/openapi.json，文档首次生成后常驻约 20–30MB 内存，修改后立即生效 |
 | `IMAGE_PROXY_ALLOWED_PRIVATE_RANGES` | `list[str]` | `[]` | 图片代理允许访问的非公网 IP/CIDR，默认不放行任何非公网解析结果 |
+| `PASSKEY_NATIVE_ANDROID_ORIGIN` | `str` | `"android:apk-key-hash:EMhXiAVptikj1He-2TWXkQOJ0ODMwVzfYSDteTSTSgw"` | 原生 Passkey Android 客户端允许的 android:apk-key-hash Origin；逗号分隔用于签名身份轮换 |
+| `PASSKEY_NATIVE_HARMONY_ORIGIN` | `str` | `"https://movie-pilot.org"` | 原生 Passkey HarmonyOS 客户端允许的 WebAuthn Origin；逗号分隔用于签名身份轮换 |
+| `PASSKEY_NATIVE_INSTANCE_URLS` | `str` | 空字符串 | 原生 Passkey 允许的实例入口，逗号分隔；APP_DOMAIN 自动加入，额外填写内网地址或反代子路径 |
+| `PASSKEY_NATIVE_IOS_ORIGIN` | `str` | `"https://movie-pilot.org"` | 原生 Passkey iOS 客户端允许的 WebAuthn Origin；逗号分隔用于签名身份轮换 |
 | `PASSKEY_REQUIRE_UV` | `bool` | `true` | PassKey 是否强制用户验证（生物识别等） |
 | `SECURITY_IMAGE_DOMAINS` | `list[str]` | `["image.tmdb.org", "images.tmdb.org", "static-mdb.v.geilijiasu.com", "bing.com", "doubanio.com", "lain.bgm.tv", "bgm.tv", "bangumi.tv", "bangumi.lol", "raw.githubusercontent.com", "github.com", "avatars.githubusercontent.com", "thetvdb.com", "cctvpic.com", "iqiyipic.com", "hdslb.com", "cmvideo.cn", "ykimg.com", "qpic.cn", "anilist.co", "coverartarchive.org", "archive.org", "theaudiodb.com", "commons.wikimedia.org", "upload.wikimedia.org"]` | 允许的图片缓存域名 |
 | `SECURITY_IMAGE_SUFFIXES` | `list[str]` | `[".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".avif"]` | 允许的图片文件后缀格式 |
@@ -226,6 +230,7 @@ dateCreated: 2026-11-19T00:00:00.000Z
 
 | 配置项 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
+| `APP_RESOURCE_SEARCH_ENABLE` | `bool` | `true` | APP 是否开启资源搜索及站点相关功能；关闭后客户端隐藏站点、资源搜索、搜索设置与更多页下载入口 |
 | `MAX_SEARCH_NAME_LIMIT` | `int` | `3` | 最大搜索名称数量 |
 | `SEARCH_MULTIPLE_NAME` | `bool` | `false` | 搜索多个名称 |
 | `SEARCH_RESOURCE_PAGES` | `int` | `1` | 搜索资源获取页数 |
@@ -234,7 +239,6 @@ dateCreated: 2026-11-19T00:00:00.000Z
 
 | 配置项 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `AUTO_DOWNLOAD_USER` | `Optional[str]` | 未设置 | 交互搜索自动下载用户ID，使用,分割 |
 | `DOWNLOAD_SUBTITLE` | `bool` | `true` | 下载站点字幕 |
 | `DOWNLOAD_TMPEXT` | `list[str]` | `[".!qb", ".part"]` | 下载器临时文件后缀 |
 | `TORRENT_TAG` | `str` | `"MOVIEPILOT"` | 种子标签 |
@@ -327,7 +331,7 @@ dateCreated: 2026-11-19T00:00:00.000Z
 
 | 配置项 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `EMPTY_RESULT_CACHE_TTL` | `int` | `1800` | TMDB空结果缓存独立过期时间（秒），故障期间产生的空响应快速过期，故障自愈后可自然恢复 |
+| `EMPTY_RESULT_CACHE_TTL` | `int` | `7200` | TMDB空结果缓存独立过期时间（秒），需长于 RSS 订阅刷新间隔以免每轮刷新都重新确认同一批未命中，同时让故障期间产生的空响应在数小时内自然恢复 |
 | `TMDB_API_DOMAIN` | `str` | `"api.themoviedb.org"` | TMDB API地址 |
 | `TMDB_API_KEY` | `str` | 内置值（不展示） | TMDB 接口访问密钥 |
 | `TMDB_IMAGE_DOMAIN` | `str` | `"image.tmdb.org"` | TMDB图片地址 |
@@ -339,7 +343,7 @@ dateCreated: 2026-11-19T00:00:00.000Z
 | 配置项 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `BANGUMI_API_DOMAIN` | `str` | 空字符串 | Bangumi API代理地址，留空使用官方地址 |
-| `BANGUMI_IMAGE_DOMAIN` | `str` | 空字符串 | Bangumi图片代理地址，留空时由后端代理端点直接拉取原始图片 |
+| `BANGUMI_IMAGE_DOMAIN` | `str` | 空字符串 | Bangumi图片代理地址，非空时把响应里的官方图片域名替换为该地址，留空则由后端代理端点直接拉取原始图片 |
 | `BANGUMI_PROXY_ENABLE` | `bool` | `false` | 是否启用 Bangumi 数据与图片代理 |
 
 # TVDB
@@ -366,9 +370,12 @@ dateCreated: 2026-11-19T00:00:00.000Z
 | `LRCLIB_BASE_URL` | `str` | `"https://lrclib.net"` | LRCLIB 服务地址，可指向兼容官方 API 的自建实例 |
 | `LYRICS_BATCH_TIMEOUT` | `int` | `120` | 单次音乐刮削批次用于在线歌词查询的总预算（秒） |
 | `LYRICS_PROVIDER_RETRY_MAX_WAIT` | `int` | `5` | 供应商要求的重试等待超过该值时进入冷却，不阻塞整个批次 |
+| `MUSIC_ARTIST_CANONICAL_NAME` | `bool` | `false` | 是否在音乐整理前按 MusicBrainz 规范艺名统一艺术家和专辑艺术家 |
+| `MUSIC_ARTIST_NAME_FALLBACK` | `Literal['none', 'zh_then_latin', 'latin_then_zh']` | `"zh_then_latin"` | MusicBrainz 规范名为非汉字、非拉丁文字时的别名显示策略：zh_then_latin先中文、latin_then_zh先拉丁、none保留规范名 |
 | `MUSIC_COVER_FILE_PATTERNS` | `str` | `"cover.jpg,cover.jpeg,cover.png,folder.jpg,folder.jpeg,folder.png,front.jpg,front.jpeg,front.png,*.png"` | 同目录音乐封面匹配规则，按顺序选择，逗号分隔、大小写不敏感；留空禁用本地封面 |
 | `MUSIC_COVER_PROXY` | `str` | 空字符串 | 音乐封面代理地址（用于解决 coverartarchive.org 无法访问导致的封面不显示问题，留空则使用官方地址） |
 | `MUSIC_CUE_ENABLE` | `bool` | `true` | 是否读取关联 CUE；已分轨音频可关闭以忽略错误索引，整轨专辑应保持开启 |
+| `MUSIC_ENABLE` | `bool` | `true` | 启用音乐功能；关闭后隐藏音乐入口及设置，停止音乐业务和纯音乐站点访问，保留已有配置与数据 |
 | `MUSIC_LOCAL_COVER_ENABLE` | `bool` | `true` | 是否同步整理同目录音乐封面，并在在线封面不可用时用于内嵌回退 |
 | `MUSIC_LYRICS_TO_SIMPLIFIED` | `bool` | `false` | 是否将写入 LRC/TXT 的歌词正文转为简体中文；保留时间轴、LRC 标签和来源 Lyricsfile |
 | `MUSIC_METADATA_TO_SIMPLIFIED` | `bool` | `true` | 是否将识别到的音乐标题、艺术家、专辑等标准元数据转换为简体中文 |
@@ -473,9 +480,9 @@ dateCreated: 2026-11-19T00:00:00.000Z
 | 配置项 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `CUSTOMIZE_WALLPAPER_API_URL` | `Optional[str]` | 未设置 | 自定义壁纸api地址 |
-| `WALLPAPER` | `str` | 空字符串 | 登录页面壁纸来源：空字符串表示无壁纸，另支持 tmdb/bing/mediaserver/customize/static |
+| `WALLPAPER` | `str` | `"tmdb"` | 壁纸来源：默认 tmdb（用于登录页与深色玻璃主界面），空字符串表示无壁纸，另支持 bing/mediaserver/customize/static |
 | `WALLPAPER_IMAGE_URL` | `Optional[str]` | 未设置 | 静态壁纸地址，可使用前端可访问的本地路径或 URL |
-| `WALLPAPER_ROTATION_INTERVAL` | `int` | `15` | 壁纸轮换间隔（秒），0 表示不轮换 |
+| `WALLPAPER_ROTATION_INTERVAL` | `int` | `60` | 壁纸轮换间隔（秒），默认 60，0 表示不轮换 |
 
 # 性能
 
@@ -526,6 +533,6 @@ dateCreated: 2026-11-19T00:00:00.000Z
 
 | 源文件 | SHA-256 |
 | --- | --- |
-| `app/application/settings/resources/system_settings_catalog.json` | `197689301bee8e4f4621fd925504a22e378c7dd12fa90a24eabfda2c05863e10` |
-| `app/runtime/config.py` | `24fd0d2f985656d789480915a34619a79813154e0681b26666e40bb014e76434` |
+| `app/application/settings/resources/system_settings_catalog.json` | `f133369b3f4a21fa8a04c3d50211b66c61d11d19f2aa9d6eb2ac1795ec466cab` |
+| `app/runtime/config.py` | `be8b1b2e0c9d2af9e707ded316e5b790e56269ebd2da05239b16446a0f50ef3d` |
 | `app/runtime/log.py` | `3ce169afd4a29f264ec638cd9faa47b3a3c30a33879733715a9cf8335159935c` |

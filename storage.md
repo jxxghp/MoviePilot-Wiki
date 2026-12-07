@@ -2,7 +2,7 @@
 title: 存储与文件管理
 description: 本地、SMB、Rclone、聚合存储和网盘的接入与使用边界
 published: 1
-date: 2026-12-02T00:00:00.000Z
+date: 2026-12-07T11:16:55.157Z
 tags: 存储, 文件管理
 editor: markdown
 dateCreated: 2026-11-19T00:00:00.000Z
@@ -35,7 +35,7 @@ dateCreated: 2026-11-19T00:00:00.000Z
 
 旧配置会保留连接参数、扩展字段、目录和历史。旧客户端或未适配插件如果仍按 `smb` 等类型查找，只匹配配置顺序中的首项；调整顺序会改变下一次旧请求使用的账号。已经开始并固定身份的新任务继续使用原账号，删除账号也不会让它自动改用下一项。
 
-自定义存储仍依赖插件提供实际读写能力。未适配多实例的插件仅服务首项；添加第二项不等于该插件已经支持第二账号。兼容状态与限制见 [公开插件仓库扫描报告](https://github.com/jxxghp/MoviePilot-Plugins/blob/main/docs/storage-instance-audit-20261202.md)。
+自定义存储仍依赖插件提供实际读写能力。未适配多实例的插件仅服务首项；添加第二项不等于该插件已经支持第二账号。兼容约定与限制见 [存储多实例开发指南](https://github.com/jxxghp/MoviePilot-Plugins/blob/main/docs/storage-instances.md)。
 
 # 接入步骤
 
