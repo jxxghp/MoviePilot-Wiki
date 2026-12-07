@@ -1,8 +1,8 @@
 {
-"event_id":38348463222,
+"event_id":38421999428,
 "repository":"jxxghp/MoviePilot",
 "schema":1,
-"synced_at":"2026-12-06T00:09:57Z",
+"synced_at":"2026-12-07T00:18:21Z",
 "items":{
 "60":{"id":51367628,"kind":"issue","login":"paysenyu","security":false},
 "62":{"id":129346715,"kind":"issue","login":"gravitation-ch","security":false},
@@ -3761,6 +3761,7 @@
 "7699":{"commit":"https://github.com/jxxghp/MoviePilot/commit/b3dc12cfa7b71676983c3a2dcc12449dd64bba6f","id":176053947,"kind":"issue","login":"x421637707","security":false},
 "7700":{"commit":"https://github.com/jxxghp/MoviePilot/commit/55899e3d1eff3bffa5b2b73cfa738c52362bf5d9","id":162241377,"kind":"issue","login":"Lyzd1","security":false},
 "7702":{"id":1774331,"kind":"issue","login":"imsoso","security":false},
+"7703":{"commit":"https://github.com/jxxghp/MoviePilot/pull/7639","id":10877871,"kind":"issue","login":"NevermoreN","security":false},
 "7705":{"commit":"https://github.com/jxxghp/MoviePilot/commit/d62e0c25ae10c1fba6b38fa0b7f6e3fbf0861e44","id":162241377,"kind":"issue","login":"Lyzd1","security":false},
 "7708":{"commit":"https://github.com/jxxghp/MoviePilot/commit/553c06d833dab8f05d77c0bb28badbb5919030e4","id":122669087,"kind":"issue","login":"yanyisio","security":false},
 "7710":{"commit":"https://github.com/jxxghp/MoviePilot/commit/1fc4bfe573b737c0abbb3916265c260d440bada8","id":162241377,"kind":"issue","login":"Lyzd1","security":false},
@@ -3776,8 +3777,12 @@
 "7744":{"id":10877871,"kind":"issue","login":"NevermoreN","security":false},
 "7750":{"id":46236786,"kind":"issue","login":"flipped0119","security":false},
 "7754":{"id":46236786,"kind":"issue","login":"flipped0119","security":false},
+"7756":{"commit":"https://github.com/jxxghp/MoviePilot/commit/f42894c2ec34e870eb085d406a2384ab0797d840","id":22912512,"kind":"issue","login":"ajycc20","security":false},
 "7757":{"id":46236786,"kind":"issue","login":"flipped0119","security":false},
 "7759":{"id":46236786,"kind":"issue","login":"flipped0119","security":false},
-"7761":{"id":46236786,"kind":"issue","login":"flipped0119","security":false}
+"7761":{"id":46236786,"kind":"issue","login":"flipped0119","security":false},
+"7768":{"id":46236786,"kind":"issue","login":"flipped0119","security":false},
+"7770":{"id":46236786,"kind":"issue","login":"flipped0119","security":false},
+"7772":{"id":46236786,"kind":"issue","login":"flipped0119","security":false}
 }
 }
