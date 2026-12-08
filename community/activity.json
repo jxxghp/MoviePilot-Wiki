@@ -1,8 +1,8 @@
 {
-"event_id":38421999428,
+"event_id":38578813556,
 "repository":"jxxghp/MoviePilot",
 "schema":1,
-"synced_at":"2026-12-07T00:18:21Z",
+"synced_at":"2026-12-08T06:07:23Z",
 "items":{
 "60":{"id":51367628,"kind":"issue","login":"paysenyu","security":false},
 "62":{"id":129346715,"kind":"issue","login":"gravitation-ch","security":false},
@@ -3743,6 +3743,7 @@
 "7626":{"id":117205279,"kind":"issue","login":"qidaxing","security":false},
 "7627":{"id":59028276,"kind":"issue","login":"FDHOGC","security":false},
 "7630":{"commit":"https://github.com/jxxghp/MoviePilot/commit/4c6c5f40648d1efde44cf283dfd6a46842364c44","id":46878830,"kind":"issue","login":"1234205a","security":false},
+"7633":{"commit":"https://github.com/jxxghp/MoviePilot/commit/529149f69ebef80419c93a15d5f0efe58af2e9af","id":133097809,"kind":"issue","login":"riuncheng","security":false},
 "7634":{"id":95491026,"kind":"issue","login":"caiqisong","security":false},
 "7636":{"id":30990861,"kind":"issue","login":"bonnyandsky","security":false},
 "7641":{"id":95491026,"kind":"issue","login":"caiqisong","security":false},
@@ -3768,9 +3769,12 @@
 "7711":{"commit":"https://github.com/jxxghp/MoviePilot/commit/d60f586417c9396230f634222e506e8f1b65a356","id":46236786,"kind":"issue","login":"flipped0119","security":false},
 "7717":{"id":77771760,"kind":"issue","login":"TelBotDev","security":false},
 "7718":{"id":113089025,"kind":"issue","login":"qsxazcv","security":false},
+"7720":{"id":142661747,"kind":"issue","login":"iamchq","security":false},
 "7721":{"commit":"https://github.com/jxxghp/MoviePilot/commit/c76323f560e16cab9b08d69730abb5ff06e8e96c","id":197562562,"kind":"issue","login":"WBYGH","security":false},
 "7722":{"commit":"https://github.com/jxxghp/MoviePilot/pull/7723","id":46236786,"kind":"issue","login":"flipped0119","security":false},
+"7724":{"id":59025949,"kind":"issue","login":"panxuewen0101","security":false},
 "7730":{"commit":"https://github.com/jxxghp/MoviePilot/commit/b1bacd883b381b36c08675751b6040379288995d","id":10877871,"kind":"issue","login":"NevermoreN","security":false},
+"7731":{"id":53457930,"kind":"issue","login":"lux032","security":false},
 "7734":{"id":176053947,"kind":"issue","login":"x421637707","security":false},
 "7735":{"commit":"https://github.com/jxxghp/MoviePilot/commit/b32519dd6e978dbe8540bf1642ab3f7e8d836638","id":176053947,"kind":"issue","login":"x421637707","security":false},
 "7742":{"id":142661747,"kind":"issue","login":"iamchq","security":false},
@@ -3781,8 +3785,12 @@
 "7757":{"id":46236786,"kind":"issue","login":"flipped0119","security":false},
 "7759":{"id":46236786,"kind":"issue","login":"flipped0119","security":false},
 "7761":{"id":46236786,"kind":"issue","login":"flipped0119","security":false},
+"7765":{"commit":"https://github.com/jxxghp/MoviePilot/commit/1d14d7f1781cae3b71b9b73ff508a3fe053c337a","id":173131667,"kind":"issue","login":"yyllaa","security":false},
+"7767":{"commit":"https://github.com/jxxghp/MoviePilot/commit/5a16ec819881d83469d2726e373db6b3ee8e5263","id":223490079,"kind":"issue","login":"yehui1024","security":false},
 "7768":{"id":46236786,"kind":"issue","login":"flipped0119","security":false},
 "7770":{"id":46236786,"kind":"issue","login":"flipped0119","security":false},
-"7772":{"id":46236786,"kind":"issue","login":"flipped0119","security":false}
+"7772":{"id":46236786,"kind":"issue","login":"flipped0119","security":false},
+"7779":{"commit":"https://github.com/jxxghp/MoviePilot/commit/4ac05eda753533bf8975ec49f55c48febc901520","id":65218314,"kind":"issue","login":"Ayulog","security":false},
+"7784":{"id":168516058,"kind":"issue","login":"kzerghost","security":false}
 }
 }
