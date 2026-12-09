@@ -2,7 +2,7 @@
 title: 配置项索引
 description: 从 V3 源码生成的部署配置类型、默认值与说明
 published: 1
-date: 2026-12-07T18:16:54+08:00
+date: 2026-12-09T14:01:55+08:00
 tags: 配置, 参考, V3
 editor: markdown
 dateCreated: 2026-11-19T00:00:00.000Z
@@ -10,7 +10,7 @@ dateCreated: 2026-11-19T00:00:00.000Z
 
 # 阅读方法
 
-本页共 **287** 个配置项，按 **36** 组列出。配置方法先看[配置参考](/configuration)。
+本页共 **288** 个配置项，按 **36** 组列出。配置方法先看[配置参考](/configuration)。
 下载器、媒体服务器、目录、通知渠道等结构化设置不属于这份标量配置清单，应在对应界面维护。
 
 窄屏可横向滚动表格查看默认值和说明，也可使用浏览器查找定位配置名。
@@ -18,7 +18,7 @@ dateCreated: 2026-11-19T00:00:00.000Z
 > 默认值是源码声明，不代表当前实例生效值；环境变量、app.env、secret、兼容转换与运行环境会影响最终结果。空值和内置密钥不会在本页展开。
 {.is-info}
 
-源码：[MoviePilot `3002ced716a3`](https://github.com/jxxghp/MoviePilot/tree/3002ced716a381db556dce744a91cb65fd01e7d8)。
+源码：[MoviePilot `3412838c9052`](https://github.com/jxxghp/MoviePilot/tree/3412838c90523a75db8031b8da2b5808eb68c9a5)。
 本页由 `scripts/docs/generate_configuration.py` 静态生成，不导入后端、不读取 app.env，也不访问真实数据库。
 
 ## 分组导航
@@ -375,12 +375,13 @@ dateCreated: 2026-11-19T00:00:00.000Z
 | `MUSIC_COVER_FILE_PATTERNS` | `str` | `"cover.jpg,cover.jpeg,cover.png,folder.jpg,folder.jpeg,folder.png,front.jpg,front.jpeg,front.png,*.png"` | 同目录音乐封面匹配规则，按顺序选择，逗号分隔、大小写不敏感；留空禁用本地封面 |
 | `MUSIC_COVER_PROXY` | `str` | 空字符串 | 音乐封面代理地址（用于解决 coverartarchive.org 无法访问导致的封面不显示问题，留空则使用官方地址） |
 | `MUSIC_CUE_ENABLE` | `bool` | `true` | 是否读取关联 CUE；已分轨音频可关闭以忽略错误索引，整轨专辑应保持开启 |
-| `MUSIC_ENABLE` | `bool` | `true` | 启用音乐功能；关闭后隐藏音乐入口及设置，停止音乐业务和纯音乐站点访问，保留已有配置与数据 |
+| `MUSIC_ENABLE` | `bool` | `true` | 启用音乐功能；关闭后隐藏音乐入口及设置并停止音乐业务，纯音乐站点访问由 MUSIC_SITE_ACCESS_ENABLE 控制，保留已有配置与数据 |
 | `MUSIC_LOCAL_COVER_ENABLE` | `bool` | `true` | 是否同步整理同目录音乐封面，并在在线封面不可用时用于内嵌回退 |
 | `MUSIC_LYRICS_TO_SIMPLIFIED` | `bool` | `false` | 是否将写入 LRC/TXT 的歌词正文转为简体中文；保留时间轴、LRC 标签和来源 Lyricsfile |
 | `MUSIC_METADATA_TO_SIMPLIFIED` | `bool` | `true` | 是否将识别到的音乐标题、艺术家、专辑等标准元数据转换为简体中文 |
 | `MUSIC_RELEASE_REGION_PRIORITY` | `str` | `"CN,TW,HK"` | MusicBrainz 发行地区优先级，按 ISO 3166-1 两位代码从高到低排列 |
 | `MUSIC_RELEASE_SCRIPT_PRIORITY` | `str` | `"Hans,Hant,Latn"` | MusicBrainz 发行文字字形优先级，按 ISO 15924 四位代码从高到低排列 |
+| `MUSIC_SITE_ACCESS_ENABLE` | `bool` | `false` | 音乐功能关闭后是否保留纯音乐站点访问，用于签到、账号状态刷新等站点维护；默认关闭，不启用音乐搜索、订阅、下载或整理 |
 | `MUSIC_TRACK_MATCH` | `str` | `"strict"` | 自动整理音乐专辑时的曲目对齐方式：strict 严格校验、fallback_ignore_duration 严格校验失败时回落忽略时长、ignore_duration 忽略时长校验 |
 | `THEAUDIODB_API_KEY` | `str` | 内置值（不展示） | TheAudioDB API Key，默认使用官方公开的免费 V1 Key，可通过环境变量覆盖 |
 
@@ -533,6 +534,6 @@ dateCreated: 2026-11-19T00:00:00.000Z
 
 | 源文件 | SHA-256 |
 | --- | --- |
-| `app/application/settings/resources/system_settings_catalog.json` | `f133369b3f4a21fa8a04c3d50211b66c61d11d19f2aa9d6eb2ac1795ec466cab` |
-| `app/runtime/config.py` | `be8b1b2e0c9d2af9e707ded316e5b790e56269ebd2da05239b16446a0f50ef3d` |
+| `app/application/settings/resources/system_settings_catalog.json` | `c4edcf7740eb1cd19696a3d1ba83b9c8d12a657c8c15c5ea2d7f35b2732992fd` |
+| `app/runtime/config.py` | `01428255d97dbd18c656fe814d78e7384438b3dd73e3f918488d42b7c646a5b5` |
 | `app/runtime/log.py` | `3ce169afd4a29f264ec638cd9faa47b3a3c30a33879733715a9cf8335159935c` |
