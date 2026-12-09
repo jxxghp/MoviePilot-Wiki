@@ -2,7 +2,7 @@
 title: 配置项索引
 description: 从 V3 源码生成的部署配置类型、默认值与说明
 published: 1
-date: 2026-12-09T14:01:55+08:00
+date: 2026-12-09T17:09:14+08:00
 tags: 配置, 参考, V3
 editor: markdown
 dateCreated: 2026-11-19T00:00:00.000Z
@@ -18,7 +18,7 @@ dateCreated: 2026-11-19T00:00:00.000Z
 > 默认值是源码声明，不代表当前实例生效值；环境变量、app.env、secret、兼容转换与运行环境会影响最终结果。空值和内置密钥不会在本页展开。
 {.is-info}
 
-源码：[MoviePilot `3412838c9052`](https://github.com/jxxghp/MoviePilot/tree/3412838c90523a75db8031b8da2b5808eb68c9a5)。
+源码：[MoviePilot `271e443c6cd0`](https://github.com/jxxghp/MoviePilot/tree/271e443c6cd0dfe316ac869fd204a26735f57c4e)。
 本页由 `scripts/docs/generate_configuration.py` 静态生成，不导入后端、不读取 app.env，也不访问真实数据库。
 
 ## 分组导航
