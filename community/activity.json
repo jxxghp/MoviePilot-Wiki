@@ -1,8 +1,8 @@
 {
-"event_id":38693165988,
+"event_id":38849685513,
 "repository":"jxxghp/MoviePilot",
 "schema":1,
-"synced_at":"2026-12-09T03:47:16Z",
+"synced_at":"2026-12-10T07:39:58Z",
 "items":{
 "60":{"id":51367628,"kind":"issue","login":"paysenyu","security":false},
 "62":{"id":129346715,"kind":"issue","login":"gravitation-ch","security":false},
@@ -3791,6 +3791,11 @@
 "7770":{"id":46236786,"kind":"issue","login":"flipped0119","security":false},
 "7772":{"id":46236786,"kind":"issue","login":"flipped0119","security":false},
 "7779":{"commit":"https://github.com/jxxghp/MoviePilot/commit/4ac05eda753533bf8975ec49f55c48febc901520","id":65218314,"kind":"issue","login":"Ayulog","security":false},
-"7784":{"id":168516058,"kind":"issue","login":"kzerghost","security":false}
+"7784":{"id":168516058,"kind":"issue","login":"kzerghost","security":false},
+"7794":{"id":13855349,"kind":"issue","login":"shadowofsun","security":false},
+"7798":{"id":28941735,"kind":"issue","login":"d407565739","security":false},
+"7801":{"id":117961332,"kind":"issue","login":"BigRiceFrog","security":false},
+"7804":{"id":12188252,"kind":"issue","login":"iovejieba","security":false},
+"7815":{"id":113089025,"kind":"issue","login":"qsxazcv","security":false}
 }
 }
