@@ -34,6 +34,8 @@ dateCreated: 2024-05-30T09:47:08.061Z
 # 自定义识别词
 对于命名不规范的资源，可以在`捷径 -> 词表`中编写自定义识别词，使用正则表达式对资源名称进行校正，以便MoviePilot可以正确识别。
 
+综艺加更、纯享、花絮、先导和彩蛋等衍生内容会单独识别为内容变体，与正片分开处理。节目专属的衍生栏目可在系统设置的`内容变体识别词`中添加正则规则；规则可写成`正则 => 标签`，例如`跑男的料 => Extra`。
+
 > V2版本中支持在订阅中设定该订阅专用的识别词，同时可以将该订阅分享出去，让其他MPer参考订阅。订阅中填写自定义识别词后默认覆盖全局自定义识别词；如需同时保留全局识别词，可在订阅自定义识别词中单独添加一行 `@global`，系统会按 `@global` 所在行位置展开全局识别词。
 {.is-success}
 
@@ -104,6 +106,7 @@ MoviePilot文件重命名格式定义基于`jinja2`语法，关于语法的内�
 | `imdbid` | IMDB ID（可能为空） |
 | `doubanid` | 豆瓣ID（非豆瓣识别源时为空） |
 | `part` | 段/节 |
+| `variant` | 内容变体，如 `Plus`、`Pure`、`Extra`；可用于区分综艺正片和衍生内容 |
 | `fileExt` | 文件扩展名，如 `.mkv` |
 | `customization` | 自定义占位符 |
 
@@ -111,6 +114,12 @@ MoviePilot文件重命名格式定义基于`jinja2`语法，关于语法的内�
 
 ```jinja2
 {{title}}{% if year %} ({{year}}){% endif %}/{{title}}{% if year %} ({{year}}){% endif %}{% if videoCodec %} - {{videoCodec}}{% endif %}{% if videoBit %} {{videoBit}}{% endif %}{{fileExt}}
+```
+
+如果希望同一季同一集号的正片与衍生内容同时保留，可在电视剧命名模板中追加变体标签：
+
+```jinja2
+{{title}}/Season {{season}}/{{title}} - {{season_episode}}{% if variant %} - {{variant}}{% endif %}{{fileExt}}
 ```
   
 **`TV_RENAME_FORMAT`额外支持的配置项：**
