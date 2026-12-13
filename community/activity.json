@@ -1,8 +1,8 @@
 {
-"event_id":39108599814,
+"event_id":39174476760,
 "repository":"jxxghp/MoviePilot",
 "schema":1,
-"synced_at":"2026-12-12T09:40:43Z",
+"synced_at":"2026-12-13T07:35:25Z",
 "items":{
 "60":{"id":51367628,"kind":"issue","login":"paysenyu","security":false},
 "62":{"id":129346715,"kind":"issue","login":"gravitation-ch","security":false},
@@ -3777,6 +3777,7 @@
 "7731":{"id":53457930,"kind":"issue","login":"lux032","security":false},
 "7734":{"id":176053947,"kind":"issue","login":"x421637707","security":false},
 "7735":{"commit":"https://github.com/jxxghp/MoviePilot/commit/b32519dd6e978dbe8540bf1642ab3f7e8d836638","id":176053947,"kind":"issue","login":"x421637707","security":false},
+"7738":{"commit":"https://github.com/jxxghp/MoviePilot/pull/7806","id":2052347,"kind":"issue","login":"summitxf","security":false},
 "7742":{"id":142661747,"kind":"issue","login":"iamchq","security":false},
 "7744":{"id":10877871,"kind":"issue","login":"NevermoreN","security":false},
 "7750":{"id":46236786,"kind":"issue","login":"flipped0119","security":false},
@@ -3809,7 +3810,11 @@
 "7818":{"id":123813129,"kind":"issue","login":"xxtyyq","security":false},
 "7819":{"id":329063944,"kind":"issue","login":"Secular2026","security":false},
 "7820":{"id":117205279,"kind":"issue","login":"qidaxing","security":false},
+"7822":{"id":23547003,"kind":"issue","login":"TimoYoung","security":false},
 "7824":{"id":142661747,"kind":"issue","login":"iamchq","security":false},
-"7829":{"id":79361946,"kind":"issue","login":"ywg588","security":false}
+"7829":{"id":79361946,"kind":"issue","login":"ywg588","security":false},
+"7833":{"commit":"https://github.com/jxxghp/MoviePilot/commit/42c43f1da7dad859f88e2b3c81a80e3f85233ff3","id":58932733,"kind":"issue","login":"E-Trent","security":false},
+"7838":{"id":142661747,"kind":"issue","login":"iamchq","security":false},
+"7844":{"commit":"https://github.com/jxxghp/MoviePilot/commit/2fee2b55db04f3e4d5ef4c444bdf314fc62c1379","id":285070612,"kind":"issue","login":"21667758","security":false}
 }
 }
