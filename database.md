@@ -28,6 +28,26 @@ MoviePilot 默认使用 **SQLite + 进程内缓存（cachetools）**。初次部
 
 需要在线备份时使用 `moviepilot database backup`，见[备份与恢复](/backup)。
 
+## 离线压缩
+
+定时清理后，SQLite 会复用已释放的页。要缩小主库文件，先创建并校验备份，再停止 MoviePilot
+及使用同一数据库的其他进程。在主库所在磁盘预留约两倍当前库文件大小的空闲空间后执行压缩。
+
+```shell
+moviepilot database compact --confirm
+```
+
+命令处理当前配置目录的 `user.db`，显示压缩前后的文件大小。数据库仍被占用时，等其他连接关闭后再执行。
+源码部署可用项目虚拟环境执行 `python -m app.cli database compact --confirm`。
+
+Docker Compose 部署使用原服务的环境变量和 `/config` 挂载。
+
+```shell
+docker compose stop <service>
+docker compose run --rm --no-deps --entrypoint moviepilot <service> database compact --confirm
+docker compose start <service>
+```
+
 # PostgreSQL
 
 适合愿意维护独立数据库的场景。使用前创建专用数据库与账号，并保证账号拥有主库迁移所需权限；使用插件独立 schema 时，还要核对插件需要的 schema 使用、建表权限。

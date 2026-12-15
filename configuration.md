@@ -240,6 +240,14 @@ moviepilot config get PORT
 
 `DATA_CLEANUP_ENABLE` 及各类 `*_DAYS` 控制历史记录保留；主数据库备份使用独立的 `DB_BACKUP_*`。清理记录、清理缓存和删除媒体文件不是同一动作，先备份并核对目标范围。
 
+开启定时数据清理后，搜索和刷新产生的订阅轮次按结束时间分批清理。
+
+- `DATA_CLEANUP_SUBSCRIBE_ACTIVITY_EMPTY_DAYS` 默认保留空跑轮次 14 天。
+- `DATA_CLEANUP_SUBSCRIBE_ACTIVITY_DAYS` 默认保留其他终态轮次 90 天。
+
+单项设为 `0` 可关闭该类轮次的时间清理。进行中、等待重试的轮次和订阅生命周期事件会保留。
+需要释放 SQLite 主库占用的磁盘空间时，可安排停机压缩。见 [数据库与缓存](/database#sqlite)。
+
 # 设置项与变量对照表
 
 完整静态字段、类型、默认值和来源提交见[配置项索引](/configuration-reference)。需要确认当前实例具体参数时：

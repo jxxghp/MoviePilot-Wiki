@@ -2,7 +2,7 @@
 title: 配置项索引
 description: 从 V3 源码生成的部署配置类型、默认值与说明
 published: 1
-date: 2026-12-09T17:09:14+08:00
+date: 2026-12-15T22:14:02+08:00
 tags: 配置, 参考, V3
 editor: markdown
 dateCreated: 2026-11-19T00:00:00.000Z
@@ -10,7 +10,7 @@ dateCreated: 2026-11-19T00:00:00.000Z
 
 # 阅读方法
 
-本页共 **288** 个配置项，按 **36** 组列出。配置方法先看[配置参考](/configuration)。
+本页共 **290** 个配置项，按 **36** 组列出。配置方法先看[配置参考](/configuration)。
 下载器、媒体服务器、目录、通知渠道等结构化设置不属于这份标量配置清单，应在对应界面维护。
 
 窄屏可横向滚动表格查看默认值和说明，也可使用浏览器查找定位配置名。
@@ -18,7 +18,7 @@ dateCreated: 2026-11-19T00:00:00.000Z
 > 默认值是源码声明，不代表当前实例生效值；环境变量、app.env、secret、兼容转换与运行环境会影响最终结果。空值和内置密钥不会在本页展开。
 {.is-info}
 
-源码：[MoviePilot `271e443c6cd0`](https://github.com/jxxghp/MoviePilot/tree/271e443c6cd0dfe316ac869fd204a26735f57c4e)。
+源码：[MoviePilot `3565af151a6f`](https://github.com/jxxghp/MoviePilot/tree/3565af151a6fc25e82770609c9326ededd6549d2)。
 本页由 `scripts/docs/generate_configuration.py` 静态生成，不导入后端、不读取 app.env，也不访问真实数据库。
 
 ## 分组导航
@@ -525,6 +525,8 @@ dateCreated: 2026-11-19T00:00:00.000Z
 | `DATA_CLEANUP_OUTBOX_COMPLETED_DAYS` | `int` | `30` | Outbox 已完成记录保留天数，0为不清理 |
 | `DATA_CLEANUP_OUTBOX_DEAD_DAYS` | `int` | `90` | Outbox 死信记录保留天数，0为不清理 |
 | `DATA_CLEANUP_SITE_USERDATA_DAYS` | `int` | `180` | 站点用户数据表保留天数，0为不清理 |
+| `DATA_CLEANUP_SUBSCRIBE_ACTIVITY_DAYS` | `int` | `90` | 其他终态订阅轮次保留天数，0为不清理 |
+| `DATA_CLEANUP_SUBSCRIBE_ACTIVITY_EMPTY_DAYS` | `int` | `14` | 空跑订阅轮次保留天数，0为不清理 |
 | `DATA_CLEANUP_SUBSCRIBE_HISTORY_DAYS` | `int` | `1095` | 订阅完成历史保留天数，0为不清理 |
 | `DATA_CLEANUP_TRANSFER_HISTORY_DAYS` | `int` | `1095` | 整理历史表保留天数，0为不清理 |
 
@@ -534,6 +536,6 @@ dateCreated: 2026-11-19T00:00:00.000Z
 
 | 源文件 | SHA-256 |
 | --- | --- |
-| `app/application/settings/resources/system_settings_catalog.json` | `c4edcf7740eb1cd19696a3d1ba83b9c8d12a657c8c15c5ea2d7f35b2732992fd` |
-| `app/runtime/config.py` | `01428255d97dbd18c656fe814d78e7384438b3dd73e3f918488d42b7c646a5b5` |
+| `app/application/settings/resources/system_settings_catalog.json` | `d81d66703a13cacd7ef9f248845d643b7ef18d21cf3a1f479f995e2fa9403068` |
+| `app/runtime/config.py` | `86716e989c5f35b82f643303f7905dd4341229a0deec0d95837c9bfef330a2c7` |
 | `app/runtime/log.py` | `3ce169afd4a29f264ec638cd9faa47b3a3c30a33879733715a9cf8335159935c` |
