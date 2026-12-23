@@ -2,13 +2,15 @@
 title: 安装指引
 description: 如何安装MoviePilot
 published: 1
-date: 2026-11-19T06:47:21.684Z
+date: 2026-12-23T14:21:00.000Z
 tags: 
 editor: markdown
 dateCreated: 2024-05-30T09:48:38.889Z
 ---
 
 # Docker
+
+以下示例为完整版。精简版使用独立镜像，请按 [Lite 安装指引](/lite) 部署。
 
 > 新用户先按[快速上手](/quickstart)确定目录与配套服务，再选择本页 V3 示例。V1、V2 模板仅为已有实例保留。
 {.is-info}

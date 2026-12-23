@@ -2,7 +2,7 @@
 title: 升级
 description: 自动升级新版本
 published: 1
-date: 2026-11-19T06:47:21.684Z
+date: 2026-12-23T14:21:00.000Z
 tags: 
 editor: markdown
 dateCreated: 2024-05-30T09:56:06.097Z
@@ -10,6 +10,8 @@ dateCreated: 2024-05-30T09:56:06.097Z
 
 > 升级前先做[数据库与配置备份](/backup)。普通重启、稳定版应用内升级、Docker 镜像重建和开发模式更新是不同操作；先确认当前部署方式与目标版本。
 {.is-warning}
+
+使用 [Lite 精简版](/lite) 时请按独立的镜像和版本标签升级。
 
 # V3 日常更新
 

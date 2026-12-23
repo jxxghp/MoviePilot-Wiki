@@ -2,11 +2,13 @@
 title: 配置参考
 description: V3 配置来源、界面入口、部署变量与常用设置
 published: 1
-date: 2026-12-07T11:14:19.112Z
+date: 2026-12-23T14:21:00.000Z
 tags: 配置, V3
 editor: markdown
 dateCreated: 2024-05-30T09:48:02.073Z
 ---
+
+精简版可用参数请查阅 [Lite 配置项索引](/lite-configuration)。
 
 # 先选正确的配置方式
 

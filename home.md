@@ -2,7 +2,7 @@
 title: 开始
 description: MoviePilot V3 安装、媒体自动化、运维与开发文档导航
 published: 1
-date: 2026-11-19T06:47:21.684Z
+date: 2026-12-23T14:21:00.000Z
 tags: 导航, V3
 editor: markdown
 dateCreated: 2024-05-30T04:38:01.345Z
@@ -33,9 +33,11 @@ dateCreated: 2024-05-30T04:38:01.345Z
 # 安装
 
 - [环境准备 *网络、配套服务和文件系统条件。*](/ready)
+- [MoviePilot Lite *精简版安装、升级与回退。*](/lite)
 - [安装指引 *Docker、Windows、群晖套件与本地部署。*](/install)
 - [本地 CLI *macOS/Linux 安装、初始化和命令行管理。*](/cli)
 - [配置参考 *配置来源、界面入口和常用设置。*](/configuration)
+- [Lite 配置项索引 *精简版配置的类型、默认值与用途。*](/lite-configuration)
 - [配置项索引 *从源码生成的类型、默认值与用途。*](/configuration-reference)
 - [目录与路径 *容器映射、目录匹配和硬链接条件。*](/directories)
 {.links-list}
