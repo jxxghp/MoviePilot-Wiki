@@ -25,7 +25,7 @@ GROUPS = {
     "music": "音乐", "plugins": "插件", "workflow": "工作流", "skills": "技能",
     "ai_agent": "智能助手", "feishu": "飞书", "personalization": "个性化",
     "performance": "性能", "services": "后台服务", "dependencies": "配套服务",
-    "data_cleanup": "数据清理", "scheduler": "定时任务",
+    "data_cleanup": "数据清理",
 }
 
 
@@ -114,7 +114,7 @@ def table_text(value: str) -> str:
     return value.replace("|", "\\|").replace("\n", "<br>").replace("\r", "")
 
 
-def build_document(backend: Path, *, lite: bool = False) -> str:
+def build_document(backend: Path) -> str:
     """生成可重复校验的完整页面，并记录对应源码提交和文件摘要。"""
     paths = [CATALOG, *MODELS]
     subprocess.run(["git", "-C", str(backend), "diff", "--exit-code", "HEAD", "--", *paths],
@@ -125,11 +125,9 @@ def build_document(backend: Path, *, lite: bool = False) -> str:
         ["git", "-C", str(backend), "show", "-s", "--format=%cI", revision], text=True).strip()
     fields = read_fields(backend)
     groups = [group for group in GROUPS if any(field["group"] == group for field in fields.values())]
-    edition = "Lite" if lite else "V3"
-    title = "Lite 配置项索引" if lite else "配置项索引"
     lines = [
-        "---", f"title: {title}", f"description: 从 {edition} 源码生成的部署配置类型、默认值与说明",
-        "published: 1", f"date: {date}", f"tags: 配置, 参考, {edition}", "editor: markdown",
+        "---", "title: 配置项索引", "description: 从 V3 源码生成的部署配置类型、默认值与说明",
+        "published: 1", f"date: {date}", "tags: 配置, 参考, V3", "editor: markdown",
         "dateCreated: 2026-11-19T00:00:00.000Z", "---", "", "# 阅读方法", "",
         f"本页共 **{len(fields)}** 个配置项，按 **{len(groups)}** 组列出。配置方法先看[配置参考](/configuration)。",
         "下载器、媒体服务器、目录、通知渠道等结构化设置不属于这份标量配置清单，应在对应界面维护。", "",
@@ -160,14 +158,10 @@ def main() -> int:
     """解析命令行，在显式生成或只读检查模式下运行。"""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backend-dir", type=Path, required=True)
-    parser.add_argument("--output", type=Path)
+    parser.add_argument("--output", type=Path, default=ROOT / "configuration-reference.md")
     parser.add_argument("--check", action="store_true", help="只比较，不改写页面")
     args = parser.parse_args()
-    backend = args.backend_dir.resolve()
-    lite = bool(re.search(r"^EDITION\s*=\s*['\"]lite['\"]", (backend / "version.py").read_text(), re.M))
-    if args.output is None:
-        args.output = ROOT / ("lite-configuration.md" if lite else "configuration-reference.md")
-    document = build_document(backend, lite=lite)
+    document = build_document(args.backend_dir.resolve())
     if args.check:
         if not args.output.is_file() or args.output.read_text(encoding="utf-8") != document:
             parser.exit(1, "配置项索引与所选源码不一致，请重新生成并审阅差异。\n")

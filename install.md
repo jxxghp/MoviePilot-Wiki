@@ -2,15 +2,13 @@
 title: 安装指引
 description: 如何安装MoviePilot
 published: 1
-date: 2026-12-23T14:21:00.000Z
+date: 2026-12-23T14:32:00.000Z
 tags: 
 editor: markdown
 dateCreated: 2024-05-30T09:48:38.889Z
 ---
 
 # Docker
-
-以下示例为完整版。精简版使用独立镜像，请按 [Lite 安装指引](/lite) 部署。
 
 > 新用户先按[快速上手](/quickstart)确定目录与配套服务，再选择本页 V3 示例。V1、V2 模板仅为已有实例保留。
 {.is-info}
@@ -51,6 +49,21 @@ docker run -itd \
     --stop-timeout 120 \
     --restart always \
     jxxghp/moviepilot-v3:latest
+```
+
+### V3-Lite
+
+Lite 使用 `jxxghp/moviepilot-lite` 镜像，配置方式与 V3 相同，无需挂载浏览器内核目录。
+
+```shell
+docker run -d \
+    --name moviepilot-lite \
+    -p 3000:3000 -p 3001:3001 \
+    -v /media:/media \
+    -v /moviepilot-lite/config:/config \
+    -e TZ=Asia/Shanghai \
+    --stop-timeout 120 --restart always \
+    jxxghp/moviepilot-lite:latest
 ```
 
 ### V2版本
@@ -228,6 +241,29 @@ services:
 Redis 密码嵌入连接 URL 时，如包含 `@`、`:`、`/` 等保留字符，应使用正确 URL 编码或通过独立 secret 配置连接串。PostgreSQL 与 Redis 不发布公网端口，同网络服务按名称连接。先检查 `docker compose config --quiet`，再执行 `docker compose up -d`。
 
 数据库和缓存不是必装组件；迁移与备份分别见[数据库与缓存](/database)、[备份与恢复](/backup)。
+
+### V3-Lite
+
+与 V3 共用配置说明，无需挂载浏览器内核目录。将以下内容保存为 `docker-compose.yml`，按实际情况修改媒体和配置目录。
+
+```yaml
+services:
+  moviepilot:
+    image: jxxghp/moviepilot-lite:latest
+    container_name: moviepilot-lite
+    ports:
+      - '3000:3000'
+      - '3001:3001'
+    volumes:
+      - '/media:/media'
+      - '/moviepilot-lite/config:/config'
+    environment:
+      - 'TZ=Asia/Shanghai'
+    restart: always
+    stop_grace_period: 120s
+```
+
+执行 `docker compose up -d` 后，打开 `http://宿主机IP:3000` 完成初始化。
 
 ### V2-全功能版
 ```shell
