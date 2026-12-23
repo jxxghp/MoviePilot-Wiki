@@ -58,7 +58,7 @@ docker compose ps moviepilot-lite
 # 更新
 
 - Web 只检查 `lite-v…` 正式版。点击升级先下载并校验后端和配套的 `dist-lite.zip`，确认重启后才替换。站点资源可单独更新。`MOVIEPILOT_AUTO_UPDATE=true` 负责检查和提醒，`MOVIEPILOT_UPDATE_DEV=true` 则在容器启动时跟踪 `lite` 分支。
-- Python 依赖可以按需修复。启动和应用内升级不会安装浏览器内核或系统包。要更新基础镜像和系统库，请拉取并重建容器。固定版本时将 `latest` 换成已发布的数字标签，如 `3.3.8`。重建后程序以所选镜像版本为准。
+- Python 依赖可以按需修复。启动和应用内升级不会安装浏览器内核或系统包。要更新基础镜像和系统库，请拉取并重建容器。固定版本时将 `latest` 换成已发布的数字标签，如 `3.3.9`。重建后程序以所选镜像版本为准。
 
 ```bash
 docker compose pull moviepilot-lite

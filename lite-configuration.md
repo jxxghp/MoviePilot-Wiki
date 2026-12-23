@@ -2,7 +2,7 @@
 title: Lite 配置项索引
 description: 从 Lite 源码生成的部署配置类型、默认值与说明
 published: 1
-date: 2026-12-23T22:21:22+08:00
+date: 2026-12-23T22:29:16+08:00
 tags: 配置, 参考, Lite
 editor: markdown
 dateCreated: 2026-11-19T00:00:00.000Z
@@ -18,7 +18,7 @@ dateCreated: 2026-11-19T00:00:00.000Z
 > 默认值是源码声明，不代表当前实例生效值；环境变量、app.env、secret、兼容转换与运行环境会影响最终结果。空值和内置密钥不会在本页展开。
 {.is-info}
 
-源码：[MoviePilot `7c5cd2a08475`](https://github.com/jxxghp/MoviePilot/tree/7c5cd2a08475c2e2671afbbfb35a8bcf6b1a840e)。
+源码：[MoviePilot `f96404fd71d0`](https://github.com/jxxghp/MoviePilot/tree/f96404fd71d09eedbbbea402a808b82aa19fb36f)。
 本页由 `scripts/docs/generate_configuration.py` 静态生成，不导入后端、不读取 app.env，也不访问真实数据库。
 
 ## 分组导航
