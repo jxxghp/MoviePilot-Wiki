@@ -1,8 +1,8 @@
 {
-"event_id":40737514327,
+"event_id":40778009908,
 "repository":"jxxghp/MoviePilot",
 "schema":1,
-"synced_at":"2026-12-25T22:59:24Z",
+"synced_at":"2026-12-26T21:56:18Z",
 "items":{
 "60":{"id":51367628,"kind":"issue","login":"paysenyu","security":false},
 "62":{"id":129346715,"kind":"issue","login":"gravitation-ch","security":false},
