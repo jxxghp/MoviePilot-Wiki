@@ -1,8 +1,8 @@
 {
-"event_id":40901710353,
+"event_id":41046340779,
 "repository":"jxxghp/MoviePilot",
 "schema":1,
-"synced_at":"2026-12-27T22:21:56Z",
+"synced_at":"2026-12-29T01:57:26Z",
 "items":{
 "60":{"id":51367628,"kind":"issue","login":"paysenyu","security":false},
 "62":{"id":129346715,"kind":"issue","login":"gravitation-ch","security":false},
@@ -1363,7 +1363,7 @@
 "2685":{"id":36764324,"kind":"issue","login":"blackappleD","security":false},
 "2686":{"id":5887203,"kind":"issue","login":"stkevintan","security":false},
 "2688":{"id":60976594,"kind":"issue","login":"jeffrey0326","security":false},
-"2691":{"id":13192320,"kind":"issue","login":"e4rlj","security":false},
+"2691":{"id":13192320,"kind":"issue","login":"psll2esqg","security":false},
 "2693":{"id":47523751,"kind":"issue","login":"twgtang","security":false},
 "2700":{"id":160988576,"kind":"pr","login":"InfinityPacer","security":true},
 "2702":{"id":104768330,"kind":"issue","login":"lly0010","security":false},
@@ -3887,6 +3887,13 @@
 "8088":{"commit":"https://github.com/jxxghp/MoviePilot/commit/9f57ea84ec1171d8d7de49f72df7aa3aef452ee6","id":30223095,"kind":"issue","login":"wloot","security":false},
 "8100":{"commit":"https://github.com/jxxghp/MoviePilot/commit/2db617ea687494c2cdf77ff2e76da52058399c76","id":131734952,"kind":"issue","login":"chendouzi111","security":false},
 "8101":{"id":185712511,"kind":"issue","login":"qqcomeup","security":false},
-"8110":{"id":67105838,"kind":"issue","login":"zero617","security":false}
+"8104":{"id":4219832,"kind":"issue","login":"jiaoxb2008","security":false},
+"8110":{"id":67105838,"kind":"issue","login":"zero617","security":false},
+"8113":{"id":329063944,"kind":"issue","login":"Secular2026","security":false},
+"8114":{"id":142661747,"kind":"issue","login":"iamchq","security":false},
+"8122":{"id":191116909,"kind":"issue","login":"irab-liu","security":false},
+"8127":{"id":65939241,"kind":"issue","login":"syscc","security":false},
+"8129":{"commit":"https://github.com/jxxghp/MoviePilot/commit/d5a8267cb6684d18c4a530d234ff84cbbfafae35","id":23547003,"kind":"issue","login":"TimoYoung","security":false},
+"8133":{"id":61102542,"kind":"issue","login":"kmnn111","security":false}
 }
 }
