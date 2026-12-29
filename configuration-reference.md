@@ -2,7 +2,7 @@
 title: 配置项索引
 description: 从 V3 源码生成的部署配置类型、默认值与说明
 published: 1
-date: 2026-12-15T22:14:02+08:00
+date: 2026-12-29T22:01:22+08:00
 tags: 配置, 参考, V3
 editor: markdown
 dateCreated: 2026-11-19T00:00:00.000Z
@@ -10,7 +10,7 @@ dateCreated: 2026-11-19T00:00:00.000Z
 
 # 阅读方法
 
-本页共 **290** 个配置项，按 **36** 组列出。配置方法先看[配置参考](/configuration)。
+本页共 **296** 个配置项，按 **36** 组列出。配置方法先看[配置参考](/configuration)。
 下载器、媒体服务器、目录、通知渠道等结构化设置不属于这份标量配置清单，应在对应界面维护。
 
 窄屏可横向滚动表格查看默认值和说明，也可使用浏览器查找定位配置名。
@@ -18,7 +18,7 @@ dateCreated: 2026-11-19T00:00:00.000Z
 > 默认值是源码声明，不代表当前实例生效值；环境变量、app.env、secret、兼容转换与运行环境会影响最终结果。空值和内置密钥不会在本页展开。
 {.is-info}
 
-源码：[MoviePilot `3565af151a6f`](https://github.com/jxxghp/MoviePilot/tree/3565af151a6fc25e82770609c9326ededd6549d2)。
+源码：[MoviePilot `abbb705c2fa2`](https://github.com/jxxghp/MoviePilot/tree/abbb705c2fa2362b9fe0960a666a26ebc92a925d)。
 本页由 `scripts/docs/generate_configuration.py` 静态生成，不导入后端、不读取 app.env，也不访问真实数据库。
 
 ## 分组导航
@@ -72,6 +72,8 @@ dateCreated: 2026-11-19T00:00:00.000Z
 | `DEV` | `bool` | `false` | 是否开发模式 |
 | `FRONTEND_PATH` | `str` | `"/public"` | 前端资源路径 |
 | `HOST` | `str` | `"0.0.0.0"` | API监听地址 |
+| `MDNS_ENABLED` | `bool` | `true` | 启用电视端局域网自动发现，重启生效 |
+| `MDNS_NAME` | `str` | `"MoviePilot"` | 电视端局域网发现显示的实例名，重启生效 |
 | `MOVIEPILOT_SAFE_MODE` | `bool` | `false` | 安全模式，仅保留核心 API，跳过插件、调度器、监控、命令和工作流等扩展启动项 |
 | `NGINX_PORT` | `int` | `3000` | 前端监听端口 |
 | `PORT` | `int` | `3001` | API监听端口 |
@@ -85,8 +87,10 @@ dateCreated: 2026-11-19T00:00:00.000Z
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | `int` | `11520` | TOKEN过期时间 |
 | `ALLOWED_HOSTS` | `list[str]` | `["*"]` | 允许的跨域来源；为 "*" 时浏览器跨域请求不携带凭据，需要跨域带 Cookie 请列出显式来源 |
 | `API_TOKEN` | `Optional[str]` | 未设置 | API密钥，需要更换 |
+| `API_TOKEN_LABEL` | `str` | 空字符串 | 全局 API_TOKEN 的可选命名标签，用于 MCP 调用方归因与审计日志 |
 | `AUTH_SITE` | `str` | 空字符串 | 用户认证站点 |
 | `AUXILIARY_AUTH_ENABLE` | `bool` | `false` | 辅助认证，允许通过外部服务进行认证、单点登录以及自动创建用户 |
+| `MCP_API_TOKEN_WRITE_ENABLE` | `bool` | `true` | 是否允许全局 API_TOKEN 通过 MCP 入口执行写操作和敏感读取；关闭后全局令牌在 MCP 侧仅允许安全只读 |
 | `RESOURCE_ACCESS_TOKEN_EXPIRE_SECONDS` | `int` | `1800` | RESOURCE_TOKEN过期时间 |
 | `RESOURCE_SECRET_KEY` | `str` | 启动时生成（见源码） | RESOURCE密钥 |
 | `SECRET_KEY` | `str` | 启动时生成（见源码） | 密钥 |
@@ -247,7 +251,7 @@ dateCreated: 2026-11-19T00:00:00.000Z
 
 | 配置项 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `LOCAL_EXISTS_SEARCH` | `bool` | `true` | 检查本地媒体库是否存在资源开关 |
+| `LOCAL_EXISTS_SEARCH` | `bool` | `true` | 未指定媒体服务器时按整理目录和命名模板检查文件，不影响已配置的本地媒体库查重 |
 | `SUBSCRIBE_MODE` | `str` | `"spider"` | 订阅模式 |
 | `SUBSCRIBE_RSS_INTERVAL` | `int` | `30` | RSS订阅模式刷新时间间隔（分钟） |
 | `SUBSCRIBE_SEARCH` | `bool` | `false` | 订阅搜索开关 |
@@ -359,6 +363,7 @@ dateCreated: 2026-11-19T00:00:00.000Z
 | --- | --- | --- | --- |
 | `FANART_API_KEY` | `str` | 内置值（不展示） | Fanart 接口访问密钥 |
 | `FANART_ENABLE` | `bool` | `true` | Fanart开关 |
+| `FANART_IMAGE_DOMAIN` | `str` | 空字符串 | Fanart图片代理地址，非空时替换响应中 assets.fanart.tv 图片地址的域名，留空使用官方地址 |
 | `FANART_LANG` | `str` | `"zh,en"` | Fanart语言 |
 
 # 音乐
@@ -429,6 +434,7 @@ dateCreated: 2026-11-19T00:00:00.000Z
 | `AI_RECOMMEND_ENABLED` | `bool` | `false` | 是否启用AI推荐 |
 | `AI_RECOMMEND_MAX_ITEMS` | `int` | `50` | AI推荐条目数量限制 |
 | `AI_RECOMMEND_USER_PREFERENCE` | `str` | 空字符串 | AI推荐用户偏好 |
+| `APP_AGENT_ENABLE` | `bool` | `true` | APP 是否开启智能助手入口及相关设置；关闭后三端客户端隐藏智能助手入口与设置项 |
 | `AUDIO_INPUT_API_KEY` | `Optional[str]` | 未设置 | 音频输入 API 密钥 |
 | `AUDIO_INPUT_BASE_URL` | `Optional[str]` | 未设置 | 音频输入基础URL |
 | `AUDIO_INPUT_LANGUAGE` | `str` | `"zh"` | 音频输入识别语言 |
@@ -489,7 +495,7 @@ dateCreated: 2026-11-19T00:00:00.000Z
 
 | 配置项 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `BIG_MEMORY_MODE` | `bool` | `false` | 大内存模式 |
+| `BIG_MEMORY_MODE` | `bool` | `false` | 大内存模式（受限容器内自动使用标准内存配置） |
 | `ENCODING_DETECTION_MIN_CONFIDENCE` | `float` | `0.8` | 编码探测的最低置信度阈值 |
 | `ENCODING_DETECTION_PERFORMANCE_MODE` | `bool` | `true` | 是否启用编码探测的性能模式 |
 | `MEMORY_GC_INTERVAL` | `int` | `30` | 主动内存回收时间间隔（分钟），0为不启用 |
@@ -536,6 +542,6 @@ dateCreated: 2026-11-19T00:00:00.000Z
 
 | 源文件 | SHA-256 |
 | --- | --- |
-| `app/application/settings/resources/system_settings_catalog.json` | `d81d66703a13cacd7ef9f248845d643b7ef18d21cf3a1f479f995e2fa9403068` |
-| `app/runtime/config.py` | `86716e989c5f35b82f643303f7905dd4341229a0deec0d95837c9bfef330a2c7` |
+| `app/application/settings/resources/system_settings_catalog.json` | `b4f9fd3aba9332c3113b9eaec2af4ce88002db5e4c3d15a3222f374630772047` |
+| `app/runtime/config.py` | `2b2f970660ffd583045b9c1c7405edb1e72b01083f6b2740c47b3f109626865b` |
 | `app/runtime/log.py` | `3ce169afd4a29f264ec638cd9faa47b3a3c30a33879733715a9cf8335159935c` |
