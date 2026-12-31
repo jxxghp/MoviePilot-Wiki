@@ -2,7 +2,7 @@
 title: 配置参考
 description: V3 配置来源、界面入口、部署变量与常用设置
 published: 1
-date: 2026-12-29T21:54:38+08:00
+date: 2026-12-31T04:42:11.484Z
 tags: 配置, V3
 editor: markdown
 dateCreated: 2024-05-30T09:48:02.073Z
@@ -238,7 +238,7 @@ moviepilot config get PORT
 
 ## 个性化
 
-主题、壁纸、主色等设置存在用户或客户端适用范围，App 与普通网页的可调项目也有差异。先确认正在调整当前账号与当前入口，见[iOS 与 PWA](/mobile)及[主题风格](/themedev)。
+主题、壁纸、主色等设置存在用户或客户端适用范围，App 与普通网页的可调项目也有差异。先确认正在调整当前账号与当前入口，见[官方 App 与 PWA](/mobile)及[主题风格](/themedev)。
 
 ## 性能
 

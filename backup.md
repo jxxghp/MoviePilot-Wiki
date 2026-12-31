@@ -2,7 +2,7 @@
 title: 备份与恢复
 description: 数据库在线一致备份、配置归档、离线还原与迁移验收
 published: 1
-date: 2026-11-19T06:47:21.684Z
+date: 2026-12-31T04:42:11.484Z
 tags: 备份, 运维, 升级
 editor: markdown
 dateCreated: 2026-11-19T00:00:00.000Z
@@ -59,7 +59,7 @@ SQLite 使用在线备份 API；PostgreSQL 使用 `pg_dump` 的 custom format。
 | `DB_BACKUP_RETENTION_DAYS` | `30` | 本地保留天数，`0` 表示不按时间清理 |
 | `DB_BACKUP_MAX_COUNT` | `30` | 本地最多保留份数，`0` 表示不按数量清理 |
 
-配置详情见[配置项索引](/configuration-reference)。自动备份与升级前恢复点不能替代异机备份；配置盘损坏时，同一目录下的备份也可能一起丢失。
+备份选项及默认值见[配置项索引](/configuration-reference)。自动备份与升级前恢复点不能替代异机备份；配置盘损坏时，同一目录下的备份也可能一起丢失。
 
 # 归档配置目录
 

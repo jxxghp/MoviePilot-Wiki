@@ -2,7 +2,7 @@
 title: 文档共建
 description: Wiki.js 页面格式、文档分工、源码核验与本地检查流程
 published: 1
-date: 2026-11-19T06:47:21.684Z
+date: 2026-12-31T04:42:11.484Z
 tags: 文档, 贡献, Wiki.js
 editor: markdown
 dateCreated: 2026-11-19T00:00:00.000Z
@@ -155,6 +155,8 @@ git diff --check
 2. 在桌面和窄屏下检查阅读与滚动；不能只看到 Markdown 能解析就认定 Wiki.js 排版正确。
 3. 提交前确认没有改到 `community.md`、`community/medals.json` 等自动生成内容，也未误删插件公开仓库清单。
 4. 推送后核对最终提交的文档 CI。Git 同步进入 Wiki.js 后，再核对公开页面和新链接。
+
+批量同步新页面后，如果站内链接标红但目标可打开，请对照链接的实际路径和目标页标题。路径正确且链接仍带有 `is-invalid-page` 时，等目标页同步完成后重新渲染引用它的页面，再确认链接已标为 `is-valid-page`。仅检查 HTTP 状态码无法发现这类问题。
 
 Wiki.js Git 同步、站点全局侧边栏、编辑器渲染模块与权限属于站点配置，不随普通 Markdown 文件自动建立。仓库维护首页入口；站点若另有固定侧边栏，需在后台同步维护对应导航。
 

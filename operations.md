@@ -2,7 +2,7 @@
 title: 运行维护
 description: 健康探针、日志、后台任务、容量与更新的日常检查
 published: 1
-date: 2026-11-19T06:47:21.684Z
+date: 2026-12-31T04:42:11.484Z
 tags: 运维, 诊断
 editor: markdown
 dateCreated: 2026-11-19T00:00:00.000Z
@@ -79,7 +79,7 @@ moviepilot scheduler list
 
 需要执行任务时，从当前清单取得实际任务 ID，再用 `moviepilot scheduler run <job_id>`。不要把旧教程里的业务工具名或任务名称直接当成当前 ID。
 
-订阅暂停、流程停用、服务重启都不等于撤销已经提交到外部下载器的任务。检查任务最终状态，见[订阅](/subscribe)和[工作流](/workflow)。
+订阅暂停、流程停用、服务重启都不等于撤销已经提交到外部下载器的任务。请在下载器中核对任务状态，再检查[订阅](/subscribe)和[工作流](/workflow)的执行记录。
 
 # 关闭与重启
 

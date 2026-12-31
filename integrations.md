@@ -2,7 +2,7 @@
 title: 外部集成
 description: Seerr 请求管理、Webhook、MCP、OCR 和 App 消息中心的接入边界
 published: 1
-date: 2026-11-19T06:47:21.684Z
+date: 2026-12-31T04:42:11.484Z
 tags: 集成, API, OCR, 通知
 editor: markdown
 dateCreated: 2026-11-19T00:00:00.000Z
@@ -17,7 +17,7 @@ dateCreated: 2026-11-19T00:00:00.000Z
 | 从消息客户端交互 | 通知渠道与渠道授权 | [通知](/notification)、[用户与安全](/security) |
 | 第三方 AI 管理实例 | HTTP MCP | [MCP](/mcp) |
 | 站点验证码识别 | MoviePilot-OCR | 本页 |
-| iOS 系统通知中转 | AppPush 与 MoviePilot-Server | [iOS 与 PWA](/mobile)及本页 |
+| Apple 与鸿蒙移动端系统通知中转 | AppPush 与 MoviePilot-Server | [官方 App 与 PWA](/mobile)及本页 |
 
 # Seerr 类请求管理
 

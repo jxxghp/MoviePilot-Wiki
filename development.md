@@ -2,7 +2,7 @@
 title: 开发入门
 description: 后端、前端、插件、资源、Rust、App 与外围服务的开发文档入口
 published: 1
-date: 2026-11-27T06:18:00.000Z
+date: 2026-12-31T04:42:11.484Z
 tags: 开发, 贡献
 editor: markdown
 dateCreated: 2026-11-19T00:00:00.000Z
@@ -65,7 +65,7 @@ uv sync --locked
 | 方向 | 开发与验证入口 |
 | --- | --- |
 | Rust / PyO3 加速 | [MoviePilot-Rust](https://github.com/jxxghp/MoviePilot-Rust)，构建 wheel 后回主程序验证 Python 接入与回退 |
-| iOS | [App 开发说明](https://github.com/jxxghp/MoviePilot-App/blob/main/ios/README.md)和[前端集成](https://github.com/jxxghp/MoviePilot-App/blob/main/integration/README.md)，区分模拟器、IPA、签名与真机结果 |
+| 官方 App | [原生客户端与共享 Rust 内核](https://github.com/jxxghp/MoviePilot-App/blob/v2/README.md)、[移动端和电视端能力](https://github.com/jxxghp/MoviePilot-App/blob/v2/docs/platform-capabilities.md)。App 仓库的 `v2` 分支对接 MoviePilot V3 后端 |
 | 中心服务 | [Server](https://github.com/jxxghp/MoviePilot-Server)，独立配置、数据库、部署和推送合同 |
 | OCR | [OCR](https://github.com/jxxghp/MoviePilot-OCR)，同步验证主程序调用的 HTTP 协议 |
 | 用户文档 | [文档共建](/documentation)，使用 Wiki.js 格式与链接检查 |

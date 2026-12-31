@@ -2,7 +2,7 @@
 title: Doctor 诊断与自救
 description: 使用 moviepilot doctor 收集诊断信息并在异常时进行安全自救
 published: 1
-date: 2026-11-19T06:47:21.684Z
+date: 2026-12-31T04:42:11.484Z
 tags: 
 editor: markdown
 dateCreated: 2026-06-12T07:48:42.000Z
@@ -129,7 +129,7 @@ Docker `HEALTHCHECK` 用于报告容器健康，不等于 Docker 会因任意 un
 
 后端 `/health/live` 仅确认进程与事件循环可响应；`/health/ready` 在迁移、Alembic head 校验和生命周期启动完成后返回 200，启动失败或关停时返回 503。它们无需令牌且不公开数据库路径或异常栈。
 
-直接访问后端端口，避免把 Web 首页的 HTML 误认成健康结果。命令与分层判断见[运行维护](/operations)。
+直接访问后端端口，避免把 Web 首页的 HTML 误认成健康结果。检查命令和各层服务的判断方法见[运行维护](/operations)。
 
 ## API worker 数量
 

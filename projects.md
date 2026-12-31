@@ -2,7 +2,7 @@
 title: 项目与功能地图
 description: MoviePilot 产品组成、仓库职责、数据流与问题反馈落点
 published: 1
-date: 2026-11-19T06:47:21.684Z
+date: 2026-12-31T04:42:11.484Z
 tags: 项目, 导航, 开发
 editor: markdown
 dateCreated: 2026-11-19T00:00:00.000Z
@@ -21,7 +21,7 @@ MoviePilot 将元数据、站点、下载器、文件存储、媒体服务器和
 | 扫描与播放 | 媒体服务器连接和目标目录 | 库存信息、展示与播放入口 |
 | 自动化与交互 | 后台任务、工作流、消息、Agent | 组合操作、状态与通知 |
 
-Web、iOS、消息机器人、CLI 与 MCP 是不同入口，核心业务仍由 MoviePilot 后端处理。客户端显示成功应结合下载器、整理历史和媒体服务器实际结果验收。
+Web、[官方 App](/mobile)、消息机器人、CLI 与 MCP 是不同入口，核心业务仍由 MoviePilot 后端处理。客户端显示成功应结合下载器、整理历史和媒体服务器实际结果验收。
 
 # 各仓库负责什么
 
@@ -29,7 +29,7 @@ Web、iOS、消息机器人、CLI 与 MCP 是不同入口，核心业务仍由 M
 | --- | --- | --- |
 | [MoviePilot](https://github.com/jxxghp/MoviePilot) | 后端运行时、订阅、搜索、下载、整理、API、Agent 与插件宿主 | 不维护 Vue 业务页面和官方插件源码 |
 | [MoviePilot-Frontend](https://github.com/jxxghp/MoviePilot-Frontend) | Vue 业务界面、设置、插件 UI、模块联邦与容器适配 | 不复制后端认证与业务规则 |
-| [MoviePilot-App](https://github.com/jxxghp/MoviePilot-App) | iOS 原生导航、WKWebView、连接、通知与系统小组件 | 业务页面继续复用前端，不能代替后端服务 |
+| [MoviePilot-App](https://github.com/jxxghp/MoviePilot-App) | Apple、Android 和鸿蒙的手机、平板及电视原生客户端 | 直接调用 V3 后端 API，Vue 插件在独立容器中运行。见[下载与邀请测试](/mobile) |
 | [MoviePilot-Plugins](https://github.com/jxxghp/MoviePilot-Plugins) | 官方插件源码、市场索引、图标、插件文档与发布 | 插件运行与权限仍由主程序承载 |
 | [MoviePilot-Build](https://github.com/jxxghp/MoviePilot-Build) | 从站点源码、认证配置和版本文件生成资源 | 不是用户日常安装的后端 |
 | [MoviePilot-Resources](https://github.com/jxxghp/MoviePilot-Resources) | 发布运行时消费的站点索引和认证资源 | 资源生成逻辑在 Build 仓库 |
@@ -54,7 +54,7 @@ Web、iOS、消息机器人、CLI 与 MCP 是不同入口，核心业务仍由 M
 | --- | --- | --- |
 | 订阅、识别、下载调度、整理和主程序 API | 主程序仓库 | 后端版本、脱敏日志、最小复现 |
 | 页面交互、设置显示、网页与 PWA | 前端仓库 | 前后端版本、浏览器、宽度与截图 |
-| 原生连接、导航、签名或小组件 | App 仓库 | App/iOS 版本、签名方式、兼容前端 |
+| 原生连接、导航、签名或小组件 | App 仓库 | 设备型号、系统与 App 版本、安装渠道、后端版本 |
 | 某个插件行为 | 插件作者仓库 | 插件版本、主程序版本及该插件日志 |
 | 某个站点适配 | 主程序或资源相关维护入口 | 站点类型、资源版本和合规脱敏样本 |
 | OCR、私有消息中心自身故障 | OCR 或 Server 仓库 | 对应服务版本、调用状态与日志 |

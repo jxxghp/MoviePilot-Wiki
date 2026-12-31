@@ -12,7 +12,7 @@ MoviePilot 安装、配置、使用、运维与开发导航，发布站点为 **
 | 配置来源和默认值 | [配置参考](configuration.md)、[源码配置索引](configuration-reference.md) |
 | 下载、整理与文件路径 | [目录](directories.md)、[下载器](downloaders.md)、[整理](reorganize.md) |
 | 影视与音乐自动化 | [订阅](subscribe.md)、[音乐](music.md)、[分类](classification.md)、[工作流](workflow.md) |
-| 账号、手机与外部连接 | [用户安全](security.md)、[iOS/PWA](mobile.md)、[集成](integrations.md) |
+| 账号、App 与外部连接 | [用户安全](security.md)、[官方 App 下载、邀请测试与 PWA](mobile.md)、[集成](integrations.md) |
 | 日常维护 | [备份](backup.md)、[升级](upgrade.md)、[运行维护](operations.md)、[排障](troubleshooting.md) |
 | 开发与贡献 | [项目地图](projects.md)、[开发入门](development.md)、[插件开发](plugindev.md) |
 

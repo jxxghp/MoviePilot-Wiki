@@ -1,91 +1,85 @@
 ---
-title: 移动 App 与 PWA
-description: 官方三端 App、网页主屏幕、连接、原生通行密钥、通知和小组件
+title: 官方 App 与 PWA
+description: 手机、平板和电视端下载、TestFlight 与华为邀请测试、连接实例、通知与小组件
 published: 1
-date: 2026-11-19T06:47:21.684Z
-tags: iOS, PWA, 移动端
+date: 2026-12-31T04:42:11.484Z
+tags: App, iOS, Android, HarmonyOS, 电视, PWA
 editor: markdown
 dateCreated: 2026-11-19T00:00:00.000Z
 ---
 
-# 选择使用方式
+# 官方 App 下载与邀请测试
 
-| 方式 | 特点 | 开始方法 |
-| --- | --- | --- |
-| 手机浏览器 | 直接使用现有网页，无需安装 IPA | 打开手机可访问的实例地址 |
-| PWA / 主屏幕网页 | 使用网页资源与浏览器能力 | 在支持的浏览器中添加到主屏幕 |
-| 官方 iOS App | 原生界面、多实例与系统集成 | 下载 IPA 并自行签名安装 |
-| 官方 Android App | 原生界面与系统凭据管理器 | 下载正式签名 APK 安装 |
-| 官方 HarmonyOS App | 原生界面与系统 FIDO2 | 以正式分发渠道与审核状态为准 |
-| 社区客户端 | 支持范围由各项目维护 | 查看[周边项目](/ecosystem) |
+[MoviePilot-App](https://github.com/jxxghp/MoviePilot-App) 是连接自有 MoviePilot V3 实例的官方原生客户端。手机和平板可管理订阅、下载、文件和插件，也能浏览媒体库、播放影视和音乐。电视端侧重遥控器操作、选片播放、追剧日历和添加或取消订阅。实际功能取决于后端版本、账号权限和设备。
 
-官方 App 源码和发布包位于 [MoviePilot-App](https://github.com/jxxghp/MoviePilot-App)，最低支持 **iOS 16**。三端均连接现有 MoviePilot 后端。HarmonyOS 应用市场版截至 2026 年 12 月 1 日仍在等待审核，不能把构建包当成已上架。
+- [Apple TestFlight 邀请测试 *iPhone、iPad 和 Apple TV。先安装 TestFlight，再打开邀请。*](https://testflight.apple.com/join/zVmxyMuw)
+- [华为 AppTest 邀请测试 *HarmonyOS NEXT 手机和平板。请用系统浏览器打开，点击「开始测试」。*](https://appgallery.huawei.com/link/invite-test-wap?taskId=461b2bdfda7037f76cb486aafe8d6bca&invitationCode=61xAmToGObM)
+- [GitHub 正式发布包 *Android 手机、平板和 Android TV 可直接下载 APK。另提供未签名的 IPA 和 HAP。*](https://github.com/jxxghp/MoviePilot-App/releases/latest)
+{.links-list}
+
+邀请测试的名额、可用版本及支持设备以邀请页和设备上显示的内容为准。**鸿蒙智慧屏**请查看发布包中的电视版本，当前华为邀请页仅列出手机和平板。
+
+## 如何选择安装包
+
+| 设备 | 在发布页选择 |
+| --- | --- |
+| iPhone、iPad | iOS / iPadOS 17.4 及以上选 `ios-unsigned.ipa`，16 至 17.3.x 选 `ios-legacy-unsigned.ipa` |
+| Apple TV | tvOS 17.4 及以上选 `tvos-unsigned.ipa` |
+| Android 手机、平板 | Android 10 及以上选 `android-arm64-v8a.apk` 或 `android-universal.apk` |
+| Android TV | Android TV 10 及以上选 `android-tv-arm64-v8a.apk` 或 `android-tv-universal.apk` |
+| 鸿蒙手机、折叠屏、平板 | HarmonyOS NEXT 5.0 及以上选 `harmony-unsigned.hap` |
+| 鸿蒙智慧屏 | 选 `harmony-tv-unsigned.hap` |
+
+表中省略了文件名的产品名和版本号。Android 设备确认支持 ARM64 时可选 `arm64-v8a`，不确定时选对应平台的 `universal`。IPA 和 HAP 需要自行签名才能安装。各端差异见[设备要求与功能对照](https://github.com/jxxghp/MoviePilot-App/blob/v2/docs/platform-capabilities.md)。
+
+只想使用网页，可在浏览器中打开实例地址，或通过「添加到主屏幕」使用 PWA。第三方客户端见[周边项目](/ecosystem)。
 
 # 安装 iOS App
 
-1. 在[最新 Release](https://github.com/jxxghp/MoviePilot-App/releases/latest)下载未签名 IPA，按发布页的校验信息核对。
-2. 使用自己的 Apple 账户，通过 SideStore、AltStore Classic、Sideloadly 或 Xcode 等工具签名安装。
-3. 按工具提示完成信任、开发者模式与续签设置；未签名 IPA 不能直接下载后点开安装。
-4. 保留小组件扩展与共享组；免费自签不具备原生 APNs 权限时，按安装说明移除推送权限并改用主屏幕通知。
+通过上方 TestFlight 邀请安装时，由 TestFlight 管理安装与更新。只有自行下载 IPA 时才需要以下步骤。
 
-签名工具的操作与账户限制可能变化，完整步骤以 App 的[安装与续签说明](https://github.com/jxxghp/MoviePilot-App/blob/main/guides/install.md)及所选工具的官方文档为准。升级时保持一致的 Bundle ID 与签名方式，才能按对应工具规则覆盖原安装。
+1. 在[发布页](https://github.com/jxxghp/MoviePilot-App/releases/latest)中选择适合系统版本的 IPA，按发布页的 SHA256SUMS 核对文件。
+2. 使用自己的 Apple 账户，通过 SideStore、AltStore Classic、Sideloadly 或 Xcode 等工具签名安装，按工具提示完成信任、开发者模式与续签设置。
+3. 升级时保持应用标识和签名方式一致。需要小组件时保留扩展与共享组。个人重签可能影响推送、通行密钥和小组件。
 
 # 连接实例
 
-- 先更新到兼容的后端、前端和 App，具体最低版本看当前 Release 与[连接说明](https://github.com/jxxghp/MoviePilot-App/blob/main/guides/connection.md)。
-- 输入 **手机能访问的 Web 地址**。手机上的 `localhost` 指手机自身，不能用它连接 NAS 或电脑。
-- 首次尚未初始化的实例，按新版 App 提示创建管理员后再登录；旧后端缺少初始化接口时，先按对应版本的初始化指引完成设置。
-- 局域网 HTTP 可用于密码登录；HTTPS 必须有系统信任的证书。访问内网时允许 App 的本地网络权限。
-- App 原生通行密钥使用系统认证窗口。先用密码/OTP 登录，在“设置 → 通行密钥”添加；新实例由管理员点击“启用当前地址”并核对入口后启用。原网页密钥可保留，但需要另建 App 密钥。
-- 三端正式 App 统一关联 `movie-pilot.org`，账号、公钥和登录令牌仍属于自己的实例。普通自部署用户无需部署公共认证节点；正式签名及域名关联必须匹配，iOS 任意个人重签不能继承官方关联，Android 需可用的系统凭据提供方，HarmonyOS 原生认证需 6.0/API 20 以上。没有绑定过原生凭据时，登录页不显示通行密钥入口。
+1. 在手机或平板上输入设备能访问的 MoviePilot 实例地址。反向代理使用子路径时需保留完整路径。手机上的 `localhost` 指手机自身。
+2. 使用该实例的账号登录。新实例可先按[快速上手](/quickstart)完成初始化。访问内网时允许 App 使用本地网络。
+3. 有多台服务器时可保存多个地址。切换服务后，先核对当前实例和账号，再操作订阅、下载或文件。
 
-连接页可以保存多个地址，并分别保留登录状态。内网、外网地址可分别保存；从 `操作菜单 → 连接与显示 → 切换服务` 返回地址列表。不要把内网地址不可达误认为原账号或配置已经丢失。
+## 电视端扫码登录
 
-如选择记住账号密码，App 在成功登录后保存到本机钥匙串；删除服务地址或关闭记住选项会按客户端逻辑清理相应数据。详细会话与缓存隔离见连接说明。
+打开 Apple TV、Android TV 或鸿蒙智慧屏上的 MoviePilot，显示配对二维码。在已登录的手机 App 中打开「设置 → 连接电视端」，扫描电视上的二维码并确认授权。电视也可手动输入实例地址。找不到服务器时查看[局域网发现设置](/configuration)。
+
+## 手机和平板的通行密钥
+
+- App 原生通行密钥使用系统认证窗口。先用密码或 OTP 登录，在「设置 → 通行密钥」添加。新实例由管理员点击「启用当前地址」并核对入口后启用。原网页密钥可保留，但需要另建 App 密钥。
+- 三端正式 App 统一关联 `movie-pilot.org`，账号、公钥和登录令牌仍属于自己的实例。普通自部署用户无需部署公共认证节点。正式签名及域名关联必须匹配，iOS 任意个人重签不能继承官方关联，Android 需可用的系统凭据提供方，HarmonyOS 原生认证需 6.0/API 20 以上。没有绑定过原生凭据时，登录页不显示通行密钥入口。
 
 # 通知如何选择
 
-App 的通知中心是实例消息列表；系统推送还需要渠道、设备绑定和系统通知权限。
+App 内的通知中心显示实例消息。要在系统通知栏收到提醒，还需允许通知，并按平台完成设置。
 
-| 安装方式 | 系统推送方式 | 最低条件 |
-| --- | --- | --- |
-| 免费 Apple 账户自签 | 独立通知网页添加到主屏幕后接收 Web Push | iOS 16.4+，HTTPS，允许通知 |
-| 带 Push Notifications 能力的有效签名 | App 原生 APNs | 匹配的签名、描述文件、Server 配置与设备注册 |
+- **iPhone、iPad** 通过 APNs 接收。签名要包含推送权限，免费个人签名无法使用原生推送。
+- **鸿蒙手机、平板** 通过华为 Push Kit 接收，需使用具备推送能力的签名包。
+- **Android 手机、平板** 由客户端按系统允许的前后台策略同步消息。收不到提醒时检查通知权限、后台活动和省电限制。
 
-免费签名不能靠 Server 中转补出 APNs 权限；WKWebView 也不会继承 Safari 或原 PWA 的推送订阅。
-
-常用配置流程：
-
-1. 在实例 `设定 → 通知` 启用 **AppPush**，选择消息类型与接收用户。
-2. 在 App 的 `连接与显示 → 通知` 使用同一个消息服务中心。
-3. 免费自签选择生成绑定码，在 Safari 打开通知网页、添加主屏幕后完成绑定；有效原生签名则使用开启系统通知并注册设备。
-4. 发送测试消息，再在真机后台或锁屏验证收到与点击跳转。
-
-消息链路为 **MoviePilot → MoviePilot-Server → 系统推送服务 → 手机**。普通用户通常不必自行搭建 Server；自建中心和隐私边界见[外部集成](/integrations)。“已提交”不等于手机已经收到，系统权限、网络和专注模式仍会影响到达。
-
-完整说明：[App 消息通知](https://github.com/jxxghp/MoviePilot-App/blob/main/guides/notifications.md)。
+使用 AppPush 时，在实例的「设定 → 通知」启用 AppPush，选择消息类型和接收用户。确认 App 与实例使用同一个消息中心，完成设备注册后发送测试消息，在锁屏状态下核实是否送达。自建中心见[外部集成](/integrations)。
 
 # 系统小组件
 
-系统小组件需 **iOS 17+**。在 App 的 `连接与显示 → 小组件` 中为当前服务启用，再从系统主屏幕、锁屏或今天视图添加。
-
-- 内容包括系统概览、下载状态、订阅和近期入库。
-- 每个组件单独选择服务与内容，不自动跟随 App 当前实例切换。
-- 使用独立只读授权，不会通过小组件自动下载、删除文件或修改订阅。
-- 刷新由 iOS 调度，不能保证固定每分钟更新；查看采样时间，并在授权过期后回 App 续期。
-- 自签时必须保留 `MoviePilotWidgets` 扩展与正确共享权限。
-
-尺寸、权限与刷新规则见[系统小组件说明](https://github.com/jxxghp/MoviePilot-App/blob/main/guides/widgets.md)。
+在系统桌面添加 MoviePilot 小组件或服务卡片，检查当前实例和账号授权。iOS 17 及以上使用 WidgetKit，Android 使用桌面微件，鸿蒙使用服务卡片。刷新时间受系统调度限制，内容过期时先打开 App 核对登录状态和上次更新时间。
 
 # 常见问题
 
 | 现象 | 先检查 |
 | --- | --- |
 | 离开家后连不上 | 保存的是内网地址，切换到手机可达的外网或 VPN 地址 |
-| 提示证书错误 | HTTPS 证书是否有效且受手机信任，地址是否匹配 |
-| App 能登录但页面准备失败 | 前后端与 App 兼容性、API 连通性、代理和资源缓存 |
-| 通行密钥按钮不可用 | 域名、HTTPS、绑定状态、系统能力与兼容前端 |
-| 没有原生通知 | 签名能力、AppPush 渠道、绑定中心和设备注册，而不只看系统授权 |
-| 找不到小组件 | iOS 版本、扩展是否被重签工具移除、共享权限 |
+| 提示证书错误 | HTTPS 证书是否有效、受设备信任且与域名匹配 |
+| 电视扫码后无法连接 | 电视能否访问手机所选实例的地址和端口，二维码是否仍有效 |
+| 通行密钥按钮不可用 | 实例是否启用、是否已绑定原生凭据、系统能力及应用签名，详见[原生通行密钥说明](https://github.com/jxxghp/MoviePilot-App/blob/v2/docs/design/passkey-authentication.md) |
+| 没有原生通知 | 系统权限、应用签名、AppPush 渠道、消息中心与设备注册 |
+| 找不到小组件 | 系统版本、扩展是否被重签工具移除、共享权限 |
 
 PWA 与网页缓存问题见[故障排除](/troubleshooting)，具体客户端问题优先向对应仓库反馈。

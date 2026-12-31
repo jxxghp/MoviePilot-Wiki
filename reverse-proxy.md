@@ -2,7 +2,7 @@
 title: 域名与反向代理
 description: Web 与 API 入口、HTTPS、流式响应、回调和通行密钥配置
 published: 1
-date: 2026-11-19T06:47:21.684Z
+date: 2026-12-31T04:42:11.484Z
 tags: 网络, HTTPS, 反向代理
 editor: markdown
 dateCreated: 2026-11-19T00:00:00.000Z
@@ -60,7 +60,7 @@ location / {
 
 在基础设置中把 `APP_DOMAIN` 配为用户实际访问的入口，例如 `https://mp.example.com`。它用于通知链接和通行密钥等地址校验，不会替你创建 DNS、证书或反向代理。
 
-通行密钥要求安全连接、有效证书和一致的域名。先在最终域名上注册验证，再使用 iOS App 登录；局域网 HTTP 仍可用于普通密码登录，但不能据此判断通行密钥也一定可用。
+通行密钥要求安全连接、有效证书和一致的域名。网页和原生 App 分别注册凭据。使用反向代理时，请在 App 中核对实例的完整访问地址，包括端口和子路径，详见[官方 App 与 PWA](/mobile)。
 
 Docker 也提供内置证书相关设置。选择外层反向代理终止 TLS 时，明确证书由哪一层管理，避免在两层分别填入互相不一致的域名。相关字段见[配置参考](/configuration)。
 
@@ -71,7 +71,7 @@ Docker 也提供内置证书相关设置。选择外层反向代理终止 TLS �
 | 企业微信、Webhook | 外部服务能否访问 MoviePilot 回调入口 |
 | Telegram 等主动连接渠道 | MoviePilot 是否能访问对应平台接口 |
 | MCP | 客户端是否支持 HTTP MCP、自定义认证头与当前 Schema |
-| iOS App | 手机是否能访问实例域名并信任证书 |
+| 官方 App | 手机、平板或电视是否能访问实例域名并信任证书 |
 | Web Push | 浏览器或主屏幕网页的安全上下文、权限与推送服务可达性 |
 
 不是所有通知渠道都要求开放一个公网 MoviePilot 入口；按实际渠道模式配置。详细接入见[通知](/notification)、[MCP](/mcp)和[外部集成](/integrations)。

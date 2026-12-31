@@ -2,7 +2,7 @@
 title: 开始
 description: MoviePilot Lite 与 V3 全功能版选型、安装、媒体自动化、运维与开发文档导航
 published: 1
-date: 2026-12-31T03:32:18.000Z
+date: 2026-12-31T04:42:11.484Z
 tags: 导航, V3, Lite
 editor: markdown
 dateCreated: 2024-05-30T04:38:01.345Z
@@ -34,6 +34,7 @@ dateCreated: 2024-05-30T04:38:01.345Z
 | 你现在想做什么 | 从这里开始 |
 | --- | --- |
 | 第一次部署，让一部媒体完成下载和入库 | [快速上手](/quickstart) |
+| 在手机、平板或电视上使用 MoviePilot | [官方 App 下载与邀请测试](/mobile) |
 | 先了解 MoviePilot、播放器和下载器分别负责什么 | [项目与功能地图](/projects) |
 | 已经安装，只想找到某项设置 | [配置参考](/configuration) |
 | 从 V2 切换，或了解 V3 的媒体与插件边界 | [V3 说明](/v3)、[升级](/upgrade) |
@@ -75,7 +76,7 @@ dateCreated: 2024-05-30T04:38:01.345Z
 - [插件 *插件市场、安装、升级和插件数据。*](/plugin)
 - [智能助手 *模型设置、工具、技能和使用场景。*](/agent)
 - [MCP *第三方 Agent 的 HTTP 接入和参数发现。*](/mcp)
-- [iOS 与 PWA *安装、连接、多实例、通知和小组件。*](/mobile)
+- [官方 App 与 PWA *下载、邀请测试、电视配对、通知和小组件。*](/mobile)
 - [外部集成 *Seerr、Webhook、OCR 和私有消息中心。*](/integrations)
 - [周边项目 *社区客户端与浏览器扩展。*](/ecosystem)
 {.links-list}
