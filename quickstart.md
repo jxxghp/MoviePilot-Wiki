@@ -2,8 +2,8 @@
 title: 快速上手
 description: 从首次部署到完成一部媒体的自动下载与入库
 published: 1
-date: 2026-11-19T06:47:21.684Z
-tags: 入门, V3
+date: 2026-12-31T03:32:18.000Z
+tags: 入门, V3, Lite
 editor: markdown
 dateCreated: 2026-11-19T00:00:00.000Z
 ---
@@ -22,7 +22,7 @@ MoviePilot 负责识别、搜索、订阅、下载调度与文件整理；下载
 # 1. 安装与初始化
 
 1. 阅读[环境准备](/ready)，确认运行 MoviePilot 的设备能够访问元数据、站点和发布资源。
-2. 新用户优先使用[安装指引](/install)中的 V3 单容器 Compose 示例；不使用 Docker 时看[本地 CLI](/cli)。SQLite 和内置缓存已经能够开始使用，无需先搭建 PostgreSQL、Redis。
+2. 按[安装指引](/install)选择 Docker Compose 模板。日常追剧、下载和整理可选「V3-Lite」，需要内置智能助手、本地媒体库或浏览器仿真可选「V3-小白版」（全功能版单容器）。两者都无需另装 PostgreSQL 和 Redis。不使用 Docker 时看[本地 CLI](/cli)。
 3. 打开 `http://服务器地址:3000`。V3 Web 首次初始化时创建管理员用户名、密码和 API Key，随后登录。不要按 V1、V2 的旧截图在日志中寻找随机管理员密码。
 4. 如通过域名、HTTPS 或手机访问，先核对[访问入口](/reverse-proxy)，再启用通知回调、通行密钥等依赖地址的功能。
 

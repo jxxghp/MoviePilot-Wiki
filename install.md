@@ -1,19 +1,40 @@
 ---
 title: 安装指引
-description: 如何安装MoviePilot
+description: 对比 Lite 和 V3 全功能版，选择适合的镜像与安装方式
 published: 1
-date: 2026-12-23T14:32:00.000Z
-tags: 
+date: 2026-12-31T03:32:18.000Z
+tags: 安装, V3, Lite
 editor: markdown
 dateCreated: 2024-05-30T09:48:38.889Z
 ---
 
+# Lite 和 V3 全功能版怎么选？
+
+Lite 是 V3 的轻量版，镜像更小，适合资源有限的 NAS。V3 全功能版适合需要内置智能助手、本地媒体库或浏览器仿真的用户。
+
+两版都支持电影、剧集和音乐的搜索、订阅、下载、整理与刮削，也都能连接媒体服务器、发送通知、运行工作流和安装插件。
+
+| 你想怎么用 | 推荐 |
+| --- | --- |
+| 自动追剧、补齐缺集，整理后刷新 Emby、Jellyfin 或 Plex | **Lite** |
+| 给本地文件重命名、分类、刮削海报和简介 | **Lite** |
+| 在 MoviePilot 的「本地媒体库」里直接索引和浏览影视文件 | **V3 全功能版** |
+| 用外部客户端通过 [MCP](/mcp) 调用 MoviePilot API | **Lite** |
+| 在 MoviePilot 内使用[智能助手](/agent) | **V3 全功能版** |
+| 站点或插件依赖浏览器仿真，或需要镜像自带 FFmpeg、Rclone | **V3 全功能版** |
+
+**用插件时先看依赖。** 例如，签到插件只需普通 HTTP 请求时可以用 Lite，必须启动浏览器才能签到时就选 V3 全功能版。拿不准常用插件需要哪些组件时，建议先选全功能版。
+
 # Docker
 
-> 新用户先按[快速上手](/quickstart)确定目录与配套服务，再选择本页 V3 示例。V1、V2 模板仅为已有实例保留。
+> 推荐使用 Docker 安装。第一次部署，先按[快速上手](/quickstart)确定目录与配套服务，再选择下方的 Docker Compose 模板。V1、V2 模板仅为已有实例保留。
 {.is-info}
 
-MoviePilot在docker境像中同时还内置了`虚拟显示`、`浏览器仿真`、`内建重启`、`代理缓存`等特性，**推荐使用docker方式安装**。
+- **Lite** 选「V3-Lite」，使用 `jxxghp/moviepilot-lite:latest`，无需挂载浏览器内核目录。
+- **V3 全功能版** 首次安装推荐「V3-小白版」，单容器即可使用完整功能。「V3-全功能版」模板额外部署 PostgreSQL 和 Redis。两套模板使用同一个 `jxxghp/moviepilot-v3:latest` 镜像。
+
+如需并行试用两版，请为每个实例分配不同的端口、配置目录和数据库。
+
 使用 `docker run -itd` 命令安装时，请去除其中的 `#` 开头的注释行，以防报错。
 
 > V3 兼容 V2 的配置和数据库数据，未使用 V3 变更合同的插件可直接复用；需要适配的插件应安装开发者提供的 V3 专用版本。从 V2 切换到 V3 无需迁移用户数据，保留原有 `/config` 映射和数据库配置即可。请先备份数据，将镜像更换为 `jxxghp/moviepilot-v3:latest`，重新拉取并重建容器；不能仅通过重启 V2 容器跨主版本升级。V3 完成数据库升级后不能直接换回 V2 镜像，回退方法见 [从 V3 降级回 V2](/upgrade#从-v3-降级回-v2)。详见 [V3 版本说明](/v3) 和插件仓库的 [V2 插件迁移到 V3](https://github.com/jxxghp/MoviePilot-Plugins/blob/main/docs/V3_Plugin_Adaptation.md)。
@@ -22,6 +43,8 @@ MoviePilot在docker境像中同时还内置了`虚拟显示`、`浏览器仿真`
 ## docker-cli {.tabset}
 
 ### V3版本
+
+V3 全功能版的 Docker 镜像提供虚拟显示、浏览器仿真、内建重启和代理缓存等功能。
 
 V3 正式版镜像为 `jxxghp/moviepilot-v3:latest`，也可以将标签替换为具体的 `3.0.0` 等版本号。下例为全新安装路径；从 V2 切换时，将 `/moviepilot-v3/config` 替换为原 V2 配置目录即可复用数据。V3 全新启动不会预置管理员用户、密码或 API Key，首次访问 Web 地址时会进入初始化页面，填写管理员用户名、密码（需确认两次）并生成 API Key 后保存，再跳转到登录页面。
 
@@ -118,7 +141,7 @@ docker run -itd \
 
 ### V3-小白版
 
-这个版本适合第一次使用 Docker、只需要单个 MoviePilot 容器的场景。它使用内置的 SQLite 数据库和缓存，不需要另外配置 PostgreSQL、Redis 或 Docker Socket。把下面内容保存为 `docker-compose.yml`，只需要先修改 3 个宿主机目录：
+这是 V3 全功能版的单容器模板。它使用内置的 SQLite 数据库和缓存，不需要另外配置 PostgreSQL、Redis 或 Docker Socket。把下面内容保存为 `docker-compose.yml`，只需要先修改 3 个宿主机目录：
 
 - `/media`：媒体库和下载目录的共同根目录。计划使用硬链接时，请让下载目录和媒体库都位于这个根目录下。
 - `/moviepilot-v3/config`：保存配置、数据库和日志，不能删除。
