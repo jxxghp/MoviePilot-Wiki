@@ -2,7 +2,7 @@
 title: 周边项目
 description: MoviePilot 相关的客户端与扩展项目
 published: 1
-date: 2026-12-31T04:49:50.108Z
+date: 2026-12-31T04:50:03.988Z
 tags: 
 editor: markdown
 dateCreated: 2026-07-17T09:12:53.360Z
@@ -10,7 +10,9 @@ dateCreated: 2026-07-17T09:12:53.360Z
 
 # 周边项目
 
-官方客户端支持 iPhone、iPad、Android 手机和平板、鸿蒙手机和平板，以及 Apple TV、Android TV 和鸿蒙智慧屏。安装包、TestFlight 和华为 AppTest 入口见[官方 App 下载与邀请测试](/mobile)。各官方仓库的职责见[项目与功能地图](/projects)。
+官方客户端支持 iPhone、iPad、Android 手机和平板、鸿蒙手机和平板，以及 Apple TV、Android TV 和鸿蒙智慧屏。安装包、TestFlight 和华为 AppTest 入口见[官方 App 下载与邀请测试](/mobile)。
+
+各官方仓库的职责见[项目与功能地图](/projects)。
 
 MoviePilot 社区提供了适用于不同平台和使用场景的周边项目，可根据需要选择使用。
 
