@@ -79,13 +79,13 @@ secrets:
 
 V3 不通过 `SUPERUSER_PASSWORD` 部署变量初始化管理员密码。新 Web 实例按初始化页面创建；CLI 自动化使用它自己的显式参数。不要将管理员明文密码作为长期环境配置。
 
-### 电视端局域网发现
+### App 局域网发现
 
-Android TV 和 Apple TV 可通过 mDNS 发现同一局域网内的 MoviePilot 实例。支持此功能的 V3 后端默认发布 `_moviepilot._tcp.local.` 服务，使用 API 监听端口 `PORT`（默认 3001）。电视选中实例后仍需登录。
+iOS、Android 和鸿蒙手机 App，以及 Android TV 和 Apple TV，可通过 mDNS 发现同一局域网内的 MoviePilot 实例。支持此功能的 V3 后端默认发布 `_moviepilot._tcp.local.` 服务，使用 API 监听端口 `PORT`（默认 3001）。手机连接页会自动列出发现的实例。点选地址后再连接并登录，也可手动填写 HTTPS 地址或反向代理子路径。
 
 - 在环境变量或 `app.env` 中设置 `MDNS_NAME=客厅影院` 可自定义显示名，默认显示 `MoviePilot`。设置 `MDNS_ENABLED=false` 可关闭广播。更改后重启服务，修改 Compose 环境变量后需重建容器。
 - 后端只在 `HOST` 监听范围内的私有 IPv4 和链路本地地址上广播。安全模式或仅监听 `127.0.0.1` 时不广播。
-- 电视需要能接收 mDNS 组播（UDP 5353）并访问广播的 API 端口。Docker 默认桥接网络的组播通常无法到达宿主局域网，单独映射 Web 端口也无法转发这类广播。可使用支持组播且电视可直连的网络，例如 Linux 的 host 网络，或继续手动输入地址、扫码配对。
+- 设备需要能接收 mDNS 组播（UDP 5353）并访问广播的 API 端口。Docker 默认桥接网络的组播通常无法到达宿主局域网，单独映射 Web 端口也无法转发这类广播。可使用支持组播且设备可直连的网络，例如 Linux 的 host 网络，或继续手动输入地址、扫码配对。
 
 ## HTTPS访问
 
